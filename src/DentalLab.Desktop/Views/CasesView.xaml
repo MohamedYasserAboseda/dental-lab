@@ -73,8 +73,8 @@
                                 <DataGridTextColumn Header="{Binding Data.Loc[Col_Total], Source={StaticResource Proxy}}" Binding="{Binding TotalText}" Width="110" />
                                 <DataGridTemplateColumn Width="96"><DataGridTemplateColumn.CellTemplate><DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14" Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
-                                        <Button Content="&#xE70F;" Width="34" Height="34" FontSize="14"
+                                        <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_View], RelativeSource={RelativeSource AncestorType=DataGrid}}" Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                                        <Button Content="&#xE70F;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_Edit], RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                 Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}">
                                             <Button.Style><Style TargetType="Button" BasedOn="{StaticResource IconButton}"><Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsEditable}" Value="False"><Setter Property="Visibility" Value="Hidden" /></DataTrigger>

@@ -6,8 +6,8 @@
             <ComboBox Style="{StaticResource PremiumComboBox}" ItemsSource="{Binding Doctors}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding SelectedDoctorId}" />
             <Grid Margin="0,0,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Invoice_From]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding FromText, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" /></StackPanel>
-                <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Invoice_To]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding ToText, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" /></StackPanel>
+                <StackPanel><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Invoice_From]}" /><DatePicker Style="{StaticResource FieldDatePicker}" SelectedDate="{Binding From, Mode=TwoWay}" FlowDirection="LeftToRight" /></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Invoice_To]}" /><DatePicker Style="{StaticResource FieldDatePicker}" SelectedDate="{Binding To, Mode=TwoWay}" FlowDirection="LeftToRight" /></StackPanel>
                 <Button Grid.Column="4" VerticalAlignment="Bottom" Style="{StaticResource GhostButton}" Content="{Binding Loc[Invoice_LoadCases]}" Command="{Binding ReloadCasesCommand}" />
             </Grid>
             <Grid Margin="0,14,0,6">

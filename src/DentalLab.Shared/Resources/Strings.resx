@@ -76,7 +76,7 @@
   <data name="Ledger_Charge" xml:space="preserve"><value>Charge</value></data>
   <data name="Ledger_Payment" xml:space="preserve"><value>Payment</value></data>
   <data name="Ledger_Adjustment" xml:space="preserve"><value>Adjustment</value></data>
-  <data name="Ledger_Reversal" xml:space="preserve"><value>Reversal</value></data>
+  <data name="Ledger_Reversal" xml:space="preserve"><value>Cancellation</value></data>
   <data name="Val_NameRequired" xml:space="preserve"><value>Doctor name is required.</value></data>
   <data name="Val_NameTooLong" xml:space="preserve"><value>Name is too long (max 150 characters).</value></data>
   <data name="Val_EmailInvalid" xml:space="preserve"><value>Email address is not valid.</value></data>
@@ -223,7 +223,7 @@
   <data name="Invoice_NoUnbilled" xml:space="preserve"><value>No unbilled cases for this doctor and period.</value></data>
   <data name="Invoice_Description" xml:space="preserve"><value>Description (optional)</value></data>
   <data name="Invoice_Create" xml:space="preserve"><value>Create invoice</value></data>
-  <data name="Invoice_Lines" xml:space="preserve"><value>Invoiced cases</value></data>
+  <data name="Invoice_Lines" xml:space="preserve"><value>Cases on this invoice</value></data>
   <data name="Invoice_Payments" xml:space="preserve"><value>Payments</value></data>
   <data name="Invoice_RecordPayment" xml:space="preserve"><value>Record payment</value></data>
   <data name="Invoice_Void" xml:space="preserve"><value>Void invoice</value></data>
@@ -231,15 +231,15 @@
   <data name="Invoice_Confirm" xml:space="preserve"><value>Confirm</value></data>
   <data name="Invoice_VoidedInfo" xml:space="preserve"><value>This invoice was voided. Its charge was reversed in the doctor's account.</value></data>
   <data name="Invoice_ReversePayment" xml:space="preserve"><value>Reverse</value></data>
-  <data name="Invoice_Reversed" xml:space="preserve"><value>Reversed</value></data>
+  <data name="Invoice_Reversed" xml:space="preserve"><value>Cancelled</value></data>
   <data name="Details_Invoiced" xml:space="preserve"><value>Invoiced</value></data>
   <data name="Details_CreateInvoice" xml:space="preserve"><value>Create invoice</value></data>
   <data name="Payments_Add" xml:space="preserve"><value>Record payment</value></data>
   <data name="Payments_Search" xml:space="preserve"><value>Search by receipt number or doctor…</value></data>
   <data name="Payments_Empty" xml:space="preserve"><value>No payments yet.</value></data>
   <data name="Payments_NoResults" xml:space="preserve"><value>No payments match your search.</value></data>
-  <data name="Payments_ReverseTitle" xml:space="preserve"><value>Reverse payment</value></data>
-  <data name="Payments_ReverseHint" xml:space="preserve"><value>Nothing is deleted: the original entry stays in the history and a reversing entry is added to the doctor's account.</value></data>
+  <data name="Payments_ReverseTitle" xml:space="preserve"><value>Cancel payment</value></data>
+  <data name="Payments_ReverseHint" xml:space="preserve"><value>Cancelling does not delete the payment: the original stays in the history and an opposite entry of the same amount is recorded on the doctor's account.</value></data>
   <data name="Payment_Title" xml:space="preserve"><value>Record payment</value></data>
   <data name="Payment_OnAccount" xml:space="preserve"><value>— On account (no invoice) —</value></data>
   <data name="Field_Invoice" xml:space="preserve"><value>Invoice</value></data>
@@ -274,7 +274,7 @@
   <data name="Val_InvoiceVoided" xml:space="preserve"><value>This invoice was voided.</value></data>
   <data name="Val_AlreadyVoided" xml:space="preserve"><value>The invoice is already voided.</value></data>
   <data name="Val_InvoiceHasPayments" xml:space="preserve"><value>Reverse the invoice's payments before voiding it.</value></data>
-  <data name="Val_AlreadyReversed" xml:space="preserve"><value>This payment is already reversed.</value></data>
+  <data name="Val_AlreadyReversed" xml:space="preserve"><value>This payment is already cancelled.</value></data>
   <data name="Val_DescriptionRequired" xml:space="preserve"><value>A description is required.</value></data>
   <data name="Val_CaseInvoiced" xml:space="preserve"><value>An invoiced case cannot be edited or cancelled.</value></data>
   <data name="Dash_Refresh" xml:space="preserve"><value>Refresh</value></data>
@@ -295,9 +295,9 @@
   <data name="Card_BilledMonth" xml:space="preserve"><value>Monthly revenue</value></data>
   <data name="Card_CollectedMonth" xml:space="preserve"><value>Collected this month</value></data>
   <data name="Card_Outstanding" xml:space="preserve"><value>Outstanding balances</value></data>
-  <data name="Card_BilledRange" xml:space="preserve"><value>Billed (selected period)</value></data>
+  <data name="Card_BilledRange" xml:space="preserve"><value>Invoices (selected period)</value></data>
   <data name="Chart_Revenue" xml:space="preserve"><value>Monthly revenue</value></data>
-  <data name="Chart_Billed" xml:space="preserve"><value>Billed</value></data>
+  <data name="Chart_Billed" xml:space="preserve"><value>Invoices</value></data>
   <data name="Chart_Collected" xml:space="preserve"><value>Collected</value></data>
   <data name="Chart_CasesStatus" xml:space="preserve"><value>Cases by status (selected period)</value></data>
   <data name="Chart_CasesVolume" xml:space="preserve"><value>Monthly case volume</value></data>
@@ -307,7 +307,7 @@
   <data name="Dash_Upcoming" xml:space="preserve"><value>Upcoming deliveries</value></data>
   <data name="Dash_Activity" xml:space="preserve"><value>Recent case activity</value></data>
   <data name="Dash_NoData" xml:space="preserve"><value>No data yet.</value></data>
-  <data name="Dash_RevenueNote" xml:space="preserve"><value>Revenue = invoiced amounts (voided invoices excluded). Collected = payments received (reversed payments excluded). Outstanding = balances doctors owe.</value></data>
+  <data name="Dash_RevenueNote" xml:space="preserve"><value>Revenue = invoice totals (voided invoices excluded). Collected = payments received (cancelled payments excluded). Outstanding = balances doctors owe.</value></data>
   <data name="Backup_Create" xml:space="preserve"><value>Create backup now</value></data>
   <data name="Backup_Check" xml:space="preserve"><value>Check database integrity</value></data>
   <data name="Backup_OpenFolder" xml:space="preserve"><value>Open backups folder</value></data>
@@ -421,4 +421,189 @@
   <data name="Patient_HistoryTitle" xml:space="preserve"><value>Cases of</value></data>
   <data name="Patient_NoCases" xml:space="preserve"><value>This patient has no cases yet.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Settings_Numbering" xml:space="preserve"><value>Numbering and dates</value></data>
+  <data name="Settings_CasePrefix" xml:space="preserve"><value>Case number prefix</value></data>
+  <data name="Settings_InvoicePrefix" xml:space="preserve"><value>Invoice number prefix</value></data>
+  <data name="Settings_ReceiptPrefix" xml:space="preserve"><value>Receipt number prefix</value></data>
+  <data name="Settings_NumberingHint" xml:space="preserve"><value>Numbers are built as PREFIX-YEAR-SEQUENCE, e.g. C-2026-000123. Letters and digits only, up to 8 characters. New records use the new prefix; existing numbers stay unchanged.</value></data>
+  <data name="Settings_DateFormat" xml:space="preserve"><value>Date format</value></data>
+  <data name="Settings_NumberingSaved" xml:space="preserve"><value>Numbering settings saved</value></data>
+  <data name="Val_PrefixInvalid" xml:space="preserve"><value>Use 1-8 letters or digits for each prefix (no dashes or spaces).</value></data>
+  <data name="Toast_CaseSaved" xml:space="preserve"><value>Case saved</value></data>
+  <data name="Toast_InvoiceCreated" xml:space="preserve"><value>Invoice created</value></data>
+  <data name="Toast_PaymentRecorded" xml:space="preserve"><value>Payment recorded</value></data>
+  <data name="Toast_DoctorSaved" xml:space="preserve"><value>Doctor saved</value></data>
+  <data name="Toast_PatientSaved" xml:space="preserve"><value>Patient saved</value></data>
+  <data name="Toast_CatalogSaved" xml:space="preserve"><value>Catalog item saved</value></data>
+  <data name="Toast_SettingsSaved" xml:space="preserve"><value>Settings saved</value></data>
+  <data name="Toast_BackupCreated" xml:space="preserve"><value>Backup created</value></data>
+  <data name="Toast_AttachmentRemoved" xml:space="preserve"><value>Attachment deleted</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common_View" xml:space="preserve"><value>View</value></data>
+  <data name="Lab_LogoHint" xml:space="preserve"><value>Shows at the top of the sidebar and on printed invoices and documents.</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Inventory_AddItem" xml:space="preserve"><value>Add item</value></data>
+  <data name="Inventory_Search" xml:space="preserve"><value>Search items</value></data>
+  <data name="Inventory_Empty" xml:space="preserve"><value>No items in stock yet. Add your first item.</value></data>
+  <data name="Inventory_NoResults" xml:space="preserve"><value>No matching items.</value></data>
+  <data name="Inventory_LowStockOnly" xml:space="preserve"><value>Low stock only</value></data>
+  <data name="Inventory_Receive" xml:space="preserve"><value>Stock in</value></data>
+  <data name="Inventory_Issue" xml:space="preserve"><value>Stock out</value></data>
+  <data name="Inventory_Adjust" xml:space="preserve"><value>Stock take</value></data>
+  <data name="Inventory_History" xml:space="preserve"><value>Stock history</value></data>
+  <data name="Inventory_NewTitle" xml:space="preserve"><value>New inventory item</value></data>
+  <data name="Inventory_EditTitle" xml:space="preserve"><value>Edit inventory item</value></data>
+  <data name="Card_InventoryItems" xml:space="preserve"><value>Items</value></data>
+  <data name="Card_LowStock" xml:space="preserve"><value>Low stock</value></data>
+  <data name="Card_StockValue" xml:space="preserve"><value>Stock value</value></data>
+  <data name="Col_Item" xml:space="preserve"><value>Item</value></data>
+  <data name="Col_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Col_OnHand" xml:space="preserve"><value>On hand</value></data>
+  <data name="Col_Reorder" xml:space="preserve"><value>Reorder at</value></data>
+  <data name="Col_AvgCost" xml:space="preserve"><value>Avg. cost</value></data>
+  <data name="Col_StockValue" xml:space="preserve"><value>Value</value></data>
+  <data name="Col_Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Col_Movement" xml:space="preserve"><value>Movement</value></data>
+  <data name="Col_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Col_UnitCost" xml:space="preserve"><value>Unit cost</value></data>
+  <data name="Col_BalanceAfter" xml:space="preserve"><value>Balance after</value></data>
+  <data name="Col_Items" xml:space="preserve"><value>Items</value></data>
+  <data name="Col_ExpenseNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="Col_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Field_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Field_ReorderLevel" xml:space="preserve"><value>Reorder level</value></data>
+  <data name="Field_Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Stock_ReceiveTitle" xml:space="preserve"><value>Stock in</value></data>
+  <data name="Stock_IssueTitle" xml:space="preserve"><value>Stock out</value></data>
+  <data name="Stock_AdjustTitle" xml:space="preserve"><value>Stock take</value></data>
+  <data name="Stock_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Stock_CountedQuantity" xml:space="preserve"><value>Counted quantity</value></data>
+  <data name="Stock_UnitCost" xml:space="preserve"><value>Unit cost</value></data>
+  <data name="Stock_OnHand" xml:space="preserve"><value>On hand:</value></data>
+  <data name="Stock_AdjustHint" xml:space="preserve"><value>Enter what a physical count found. The difference is recorded in the stock history.</value></data>
+  <data name="Stock_HistoryTitle" xml:space="preserve"><value>Stock history — {0}</value></data>
+  <data name="Stock_HistoryEmpty" xml:space="preserve"><value>No stock movements yet.</value></data>
+  <data name="Move_Receipt" xml:space="preserve"><value>In</value></data>
+  <data name="Move_Issue" xml:space="preserve"><value>Out</value></data>
+  <data name="Move_Adjustment" xml:space="preserve"><value>Adjustment</value></data>
+  <data name="Suppliers_Add" xml:space="preserve"><value>Add supplier</value></data>
+  <data name="Suppliers_Search" xml:space="preserve"><value>Search suppliers</value></data>
+  <data name="Suppliers_Empty" xml:space="preserve"><value>No suppliers yet. Add your first supplier.</value></data>
+  <data name="Suppliers_NoResults" xml:space="preserve"><value>No matching suppliers.</value></data>
+  <data name="Supplier_NewTitle" xml:space="preserve"><value>New supplier</value></data>
+  <data name="Supplier_EditTitle" xml:space="preserve"><value>Edit supplier</value></data>
+  <data name="Expenses_Add" xml:space="preserve"><value>Add expense</value></data>
+  <data name="Expenses_Search" xml:space="preserve"><value>Search expenses</value></data>
+  <data name="Expenses_Empty" xml:space="preserve"><value>No expenses in this period. Add your first expense.</value></data>
+  <data name="Expenses_NoResults" xml:space="preserve"><value>No matching expenses.</value></data>
+  <data name="Expense_NewTitle" xml:space="preserve"><value>New expense</value></data>
+  <data name="Expense_EditTitle" xml:space="preserve"><value>Edit expense</value></data>
+  <data name="Expense_DeleteTitle" xml:space="preserve"><value>Delete expense</value></data>
+  <data name="Expense_DeleteHint" xml:space="preserve"><value>Expense {0} ({1}) will be deleted permanently. Continue?</value></data>
+  <data name="Card_ExpensesTotal" xml:space="preserve"><value>Total spent</value></data>
+  <data name="Card_ExpensesCount" xml:space="preserve"><value>Expenses</value></data>
+  <data name="Period_LastMonth" xml:space="preserve"><value>Last month</value></data>
+  <data name="Cat_Materials" xml:space="preserve"><value>Materials</value></data>
+  <data name="Cat_Rent" xml:space="preserve"><value>Rent</value></data>
+  <data name="Cat_Salaries" xml:space="preserve"><value>Salaries</value></data>
+  <data name="Cat_Utilities" xml:space="preserve"><value>Utilities</value></data>
+  <data name="Cat_Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="Cat_Maintenance" xml:space="preserve"><value>Maintenance</value></data>
+  <data name="Cat_Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Cat_Marketing" xml:space="preserve"><value>Marketing</value></data>
+  <data name="Cat_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Toast_InventorySaved" xml:space="preserve"><value>Item saved</value></data>
+  <data name="Toast_StockReceived" xml:space="preserve"><value>Stock added</value></data>
+  <data name="Toast_StockIssued" xml:space="preserve"><value>Stock taken out</value></data>
+  <data name="Toast_StockAdjusted" xml:space="preserve"><value>Stock count saved</value></data>
+  <data name="Toast_SupplierSaved" xml:space="preserve"><value>Supplier saved</value></data>
+  <data name="Toast_ExpenseSaved" xml:space="preserve"><value>Expense saved</value></data>
+  <data name="Toast_ExpenseDeleted" xml:space="preserve"><value>Expense deleted</value></data>
+  <data name="Val_StockQuantity" xml:space="preserve"><value>Quantity must be greater than zero.</value></data>
+  <data name="Val_ReorderRange" xml:space="preserve"><value>Reorder level must be zero or more.</value></data>
+  <data name="Val_UnitCostRange" xml:space="preserve"><value>Unit cost is not valid.</value></data>
+  <data name="Val_UnitTooLong" xml:space="preserve"><value>Unit name is too long.</value></data>
+  <data name="Val_MaterialRequired" xml:space="preserve"><value>Choose an item.</value></data>
+  <data name="Val_MaterialNotFound" xml:space="preserve"><value>This item no longer exists.</value></data>
+  <data name="Val_SupplierNotFound" xml:space="preserve"><value>This supplier no longer exists.</value></data>
+  <data name="Val_InsufficientStock" xml:space="preserve"><value>Not enough stock on hand for this quantity.</value></data>
+  <data name="Val_NoStockChange" xml:space="preserve"><value>The counted quantity matches the stock on hand.</value></data>
+  <data name="Val_CategoryInvalid" xml:space="preserve"><value>Choose a category.</value></data>
+  <data name="Val_AmountRange" xml:space="preserve"><value>Amount must be greater than zero.</value></data>
+  <data name="Val_DescriptionTooLong" xml:space="preserve"><value>Description is too long.</value></data>
+  <data name="Val_ExpenseNotFound" xml:space="preserve"><value>This expense no longer exists.</value></data>
+  <data name="Rep_Title" xml:space="preserve"><value>Reports</value></data>
+  <data name="Rep_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Rep_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Rep_From" xml:space="preserve"><value>From</value></data>
+  <data name="Rep_To" xml:space="preserve"><value>To</value></data>
+  <data name="Rep_Doctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="Rep_LastYear" xml:space="preserve"><value>Last year</value></data>
+  <data name="Rep_ExportPdf" xml:space="preserve"><value>Export PDF</value></data>
+  <data name="Rep_ExportExcel" xml:space="preserve"><value>Export Excel</value></data>
+  <data name="Rep_Card_Billed" xml:space="preserve"><value>Revenue (invoices)</value></data>
+  <data name="Rep_Card_Collected" xml:space="preserve"><value>Collected</value></data>
+  <data name="Rep_Card_Expenses" xml:space="preserve"><value>Expenses</value></data>
+  <data name="Rep_Card_MaterialCost" xml:space="preserve"><value>Material cost used</value></data>
+  <data name="Rep_Card_Profit" xml:space="preserve"><value>Net profit</value></data>
+  <data name="Rep_Card_OpenInvoices" xml:space="preserve"><value>Unpaid invoices</value></data>
+  <data name="Rep_ProfitHint" xml:space="preserve"><value>Revenue - expenses - material cost</value></data>
+  <data name="Rep_ProfitHidden" xml:space="preserve"><value>Pick All doctors to see profit</value></data>
+  <data name="Rep_ScopeNote" xml:space="preserve"><value>Revenue, collections and cases are for the selected doctor; expenses and material cost are for the whole lab.</value></data>
+  <data name="Rep_DoubleCountNote" xml:space="preserve"><value>If material purchases are also recorded as an expense (category Materials), that cost is counted twice. Use one method.</value></data>
+  <data name="Rep_Chart" xml:space="preserve"><value>Revenue, collections and expenses</value></data>
+  <data name="Rep_ExpensesByCategory" xml:space="preserve"><value>Expenses by category</value></data>
+  <data name="Rep_Doctors" xml:space="preserve"><value>Doctor performance</value></data>
+  <data name="Rep_OpenInvoices" xml:space="preserve"><value>Unpaid invoices (aging)</value></data>
+  <data name="Rep_Materials" xml:space="preserve"><value>Materials used and stock</value></data>
+  <data name="Rep_Statuses" xml:space="preserve"><value>Cases by stage</value></data>
+  <data name="Rep_Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Rep_InventoryLine" xml:space="preserve"><value>{0} items · {1} low stock · value {2}</value></data>
+  <data name="Rep_NoData" xml:space="preserve"><value>No data in this period</value></data>
+  <data name="Rep_Exported" xml:space="preserve"><value>Report saved</value></data>
+  <data name="Rep_ExportError" xml:space="preserve"><value>The report could not be saved</value></data>
+  <data name="Rep_Col_Age" xml:space="preserve"><value>Days</value></data>
+  <data name="Rep_Col_IssuedQty" xml:space="preserve"><value>Issued</value></data>
+  <data name="Rep_Col_IssuedCost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Rep_Col_Billed" xml:space="preserve"><value>Invoices</value></data>
+  <data name="Rep_Col_Collected" xml:space="preserve"><value>Collected</value></data>
+  <data name="Rep_Col_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Rep_Col_Count" xml:space="preserve"><value>Count</value></data>
+  <data name="Rep_Bucket_0_30" xml:space="preserve"><value>0-30 days</value></data>
+  <data name="Rep_Bucket_31_60" xml:space="preserve"><value>31-60 days</value></data>
+  <data name="Rep_Bucket_61_90" xml:space="preserve"><value>61-90 days</value></data>
+  <data name="Rep_Bucket_90" xml:space="preserve"><value>+90 days</value></data>
+  <data name="Rep_Aging" xml:space="preserve"><value>Aging</value></data>
+  <data name="Col_Doctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="Doctor_DeleteTitle" xml:space="preserve"><value>Delete doctor</value></data>
+  <data name="Doctor_DeleteHint" xml:space="preserve"><value>Doctor "{0}" will be deleted permanently. Continue?</value></data>
+  <data name="Toast_DoctorDeleted" xml:space="preserve"><value>Doctor deleted</value></data>
+  <data name="Val_DoctorHasHistory" xml:space="preserve"><value>This doctor has cases, account entries or invoices and cannot be deleted. To hide him from lists, mark him inactive from the edit screen.</value></data>
+  <data name="Patient_DeleteTitle" xml:space="preserve"><value>Delete patient</value></data>
+  <data name="Patient_DeleteHint" xml:space="preserve"><value>Patient "{0}" will be deleted permanently. Continue?</value></data>
+  <data name="Toast_PatientDeleted" xml:space="preserve"><value>Patient deleted</value></data>
+  <data name="Val_PatientHasHistory" xml:space="preserve"><value>This patient has cases and cannot be deleted.</value></data>
+  <data name="Inventory_DeleteTitle" xml:space="preserve"><value>Delete item</value></data>
+  <data name="Inventory_DeleteHint" xml:space="preserve"><value>Item "{0}" will be deleted permanently. Continue?</value></data>
+  <data name="Toast_InventoryDeleted" xml:space="preserve"><value>Item deleted</value></data>
+  <data name="Val_MaterialHasHistory" xml:space="preserve"><value>This item has stock movements or is used by cases and cannot be deleted. To hide it, mark it inactive from the edit screen.</value></data>
+  <data name="Supplier_DeleteTitle" xml:space="preserve"><value>Delete supplier</value></data>
+  <data name="Supplier_DeleteHint" xml:space="preserve"><value>Supplier "{0}" will be deleted permanently. Continue?</value></data>
+  <data name="Toast_SupplierDeleted" xml:space="preserve"><value>Supplier deleted</value></data>
+  <data name="Val_SupplierHasHistory" xml:space="preserve"><value>This supplier is linked to items or expenses and cannot be deleted. To hide it, mark it inactive from the edit screen.</value></data>
+  <data name="Accounts_Settle" xml:space="preserve"><value>Settle account</value></data>
+  <data name="Accounts_SettleTitle" xml:space="preserve"><value>Settle account</value></data>
+  <data name="Accounts_SettleHint" xml:space="preserve"><value>The current balance of "{0}" is {1}. An adjustment entry will be recorded to bring the balance to zero. Continue?</value></data>
+  <data name="Accounts_SettleNote" xml:space="preserve"><value>Account settlement</value></data>
+  <data name="Accounts_AlreadySettled" xml:space="preserve"><value>This account's balance is already zero.</value></data>
+  <data name="Toast_AccountSettled" xml:space="preserve"><value>Account settled</value></data>
+  <data name="Reset_SectionTitle" xml:space="preserve"><value>Danger zone</value></data>
+  <data name="Reset_SectionHint" xml:space="preserve"><value>Deletes all operational data: cases, invoices, payments, accounts, doctors, patients, expenses, suppliers, stock movements, restoration types and case files, then restores the default materials catalog at zero stock. Lab name, logo and settings are kept.</value></data>
+  <data name="Reset_Button" xml:space="preserve"><value>Clear test data</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Clear all data</value></data>
+  <data name="Reset_Hint" xml:space="preserve"><value>This cannot be undone, but a full backup is taken automatically first. Type "{0}" to confirm.</value></data>
+  <data name="Reset_ConfirmButton" xml:space="preserve"><value>Erase everything</value></data>
+  <data name="Reset_InProgress" xml:space="preserve"><value>Backing up, then clearing...</value></data>
+  <data name="Toast_DataCleared" xml:space="preserve"><value>Data cleared, backup saved</value></data>
+  <data name="Reset_RestartHint" xml:space="preserve"><value>All data was cleared. Close and reopen the app to see the screens empty.</value></data>
 </root>

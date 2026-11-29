@@ -9,6 +9,7 @@ using DentalLab.Domain.Entities;
 using DentalLab.Shared;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
+using DentalLab.Desktop.Services;
 
 namespace DentalLab.Desktop.ViewModels;
 
@@ -39,8 +40,8 @@ public sealed partial class InvoiceEditorViewModel : DialogViewModelBase
     public ObservableCollection<CaseSelectItem> Cases { get; } = [];
 
     [ObservableProperty] private int? _selectedDoctorId;
-    [ObservableProperty] private string _fromText = string.Empty;
-    [ObservableProperty] private string _toText = string.Empty;
+    [ObservableProperty] private DateTime? _from;
+    [ObservableProperty] private DateTime? _to;
     [ObservableProperty] private string _discountText = "0";
     [ObservableProperty] private string _description = string.Empty;
     [ObservableProperty] private string _errorText = string.Empty;
@@ -75,6 +76,16 @@ public sealed partial class InvoiceEditorViewModel : DialogViewModelBase
         if (!_loading) _ = LoadCasesCoreAsync(null);
     }
 
+    partial void OnFromChanged(DateTime? value)
+    {
+        if (!_loading) _ = LoadCasesCoreAsync(null);
+    }
+
+    partial void OnToChanged(DateTime? value)
+    {
+        if (!_loading) _ = LoadCasesCoreAsync(null);
+    }
+
     partial void OnDiscountTextChanged(string value) => OnPropertyChanged(nameof(TotalText));
 
     private async Task LoadCasesCoreAsync(int? preselectCaseId)
@@ -83,17 +94,8 @@ public sealed partial class InvoiceEditorViewModel : DialogViewModelBase
         Cases.Clear();
         if (SelectedDoctorId is not int doctor) { Refresh(); return; }
 
-        DateTime? from = null, to = null;
-        if (!string.IsNullOrWhiteSpace(FromText))
-        {
-            if (!NumberParser.TryParseDate(FromText, out var f)) { ErrorText = Loc["Val_DateInvalid"]; return; }
-            from = f.ToUniversalTime();
-        }
-        if (!string.IsNullOrWhiteSpace(ToText))
-        {
-            if (!NumberParser.TryParseDate(ToText, out var t)) { ErrorText = Loc["Val_DateInvalid"]; return; }
-            to = t.AddDays(1).ToUniversalTime();
-        }
+        DateTime? from = From is { } f ? f.ToUniversalTime() : null;
+        DateTime? to = To is { } t ? t.AddDays(1).ToUniversalTime() : null;
 
         try
         {
@@ -104,7 +106,7 @@ public sealed partial class InvoiceEditorViewModel : DialogViewModelBase
                 {
                     Id = c.CaseId, CaseNumber = c.CaseNumber, PatientName = c.PatientName, Total = c.Total,
                     RestorationText = arabic && !string.IsNullOrWhiteSpace(c.RestorationNameAr) ? c.RestorationNameAr! : c.RestorationName,
-                    DateText = c.ReceivedUtc.ToLocalTime().ToString("yyyy-MM-dd", Inv),
+                    DateText = UiDateFormats.Fmt(c.ReceivedUtc.ToLocalTime()),
                     IsSelected = preselectCaseId == c.CaseId
                 };
                 item.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CaseSelectItem.IsSelected)) Refresh(); };
@@ -169,7 +171,7 @@ public sealed partial class PaymentEditorViewModel : DialogViewModelBase
     [ObservableProperty] private int _selectedInvoiceId;
     [ObservableProperty] private int _selectedMethodId = (int)PaymentMethod.Cash;
     [ObservableProperty] private string _amountText = string.Empty;
-    [ObservableProperty] private string _dateText = DateTime.Today.ToString("yyyy-MM-dd", Inv);
+    [ObservableProperty] private DateTime? _date = DateTime.Today;
     [ObservableProperty] private string _notes = string.Empty;
     [ObservableProperty] private string _errorText = string.Empty;
 
@@ -238,7 +240,7 @@ public sealed partial class PaymentEditorViewModel : DialogViewModelBase
     {
         ErrorText = string.Empty;
         if (!NumberParser.TryParseMoney(AmountText, out var amount)) { ErrorText = Loc["Val_AmountInvalid"]; return; }
-        if (!NumberParser.TryParseDate(DateText, out var date)) { ErrorText = Loc["Val_DateInvalid"]; return; }
+        if (Date is not { } date) { ErrorText = Loc["Val_DateInvalid"]; return; }
 
         var input = new PaymentInput(SelectedDoctorId ?? 0, SelectedInvoiceId > 0 ? SelectedInvoiceId : null, date, amount,
             (PaymentMethod)SelectedMethodId, Notes);

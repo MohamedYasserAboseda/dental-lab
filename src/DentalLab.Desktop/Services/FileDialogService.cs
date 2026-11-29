@@ -20,6 +20,16 @@ public sealed class FileDialogService
         return d.ShowDialog() == true ? d.FileNames : [];
     }
 
+    public string? PickSaveCsv(string suggestedName)
+    {
+        var d = new SaveFileDialog
+        {
+            Filter = "CSV (*.csv)|*.csv|All files (*.*)|*.*",
+            FileName = suggestedName, DefaultExt = ".csv", OverwritePrompt = true
+        };
+        return d.ShowDialog() == true ? d.FileName : null;
+    }
+
     public string? PickSavePdf(string suggestedName)
     {
         var d = new SaveFileDialog { Filter = "PDF (*.pdf)|*.pdf", FileName = suggestedName, DefaultExt = ".pdf", OverwritePrompt = true };

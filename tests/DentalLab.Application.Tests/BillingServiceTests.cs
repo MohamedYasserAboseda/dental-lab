@@ -37,6 +37,8 @@ public sealed class BillingServiceTests : IDisposable
         {
             db.Database.EnsureCreated();
             CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult();
+            db.RestorationTypes.Add(RestorationType.Create("Zirconia", "زيركون", 0m, true, 0));
+            db.SaveChanges();
         }
         _doctors = new DoctorService(_factory, new DoctorInputValidator());
         _patients = new PatientService(_factory, new PatientInputValidator());

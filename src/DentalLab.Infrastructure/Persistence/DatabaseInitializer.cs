@@ -32,6 +32,7 @@ public sealed class DatabaseInitializer(
         }
 
         await CatalogSeeder.SeedAsync(db, ct);
+        await CatalogSeeder.UpgradeInventoryDefaultsAsync(db, ct);
         await VerifyIntegrityAsync(ct);
     }
 

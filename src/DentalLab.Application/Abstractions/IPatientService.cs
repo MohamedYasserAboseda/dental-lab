@@ -9,5 +9,7 @@ public interface IPatientService
     Task<PatientDetails?> GetAsync(int id, CancellationToken ct = default);
     Task<int> CreateAsync(PatientInput input, CancellationToken ct = default);
     Task UpdateAsync(int id, PatientInput input, CancellationToken ct = default);
+    /// <summary>Permanently removes a patient with no cases. Throws a ValidationException (PatientHasHistory) when cases exist.</summary>
+    Task DeleteAsync(int id, CancellationToken ct = default);
     Task<IReadOnlyList<LookupItem>> LookupByDoctorAsync(int doctorId, CancellationToken ct = default);
 }

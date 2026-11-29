@@ -8,6 +8,9 @@ public sealed class LabSettingsService(ISettingsService settings, string brandin
 {
     public const long MaxLogoBytes = 2 * 1024 * 1024;
 
+    /// <summary>Raised after the lab settings are saved, so the sidebar and window title can follow the new name.</summary>
+    public static event Action? Saved;
+
     public async Task<LabSettings> GetAsync(CancellationToken ct = default)
     {
         async Task<string> S(string key, string def) => await settings.GetAsync(key, ct) ?? def;
@@ -35,6 +38,7 @@ public sealed class LabSettingsService(ISettingsService settings, string brandin
         await settings.SetAsync(SettingKeys.LabLogoPath, p.LogoPath ?? "", ct);
         await settings.SetAsync(SettingKeys.PrintFormat, s.DefaultFormat.ToString(), ct);
         await settings.SetAsync(SettingKeys.PrintLanguage, s.LanguageMode.ToString(), ct);
+        Saved?.Invoke();
     }
 
     public async Task<string> SaveLogoAsync(string sourcePath, CancellationToken ct = default)

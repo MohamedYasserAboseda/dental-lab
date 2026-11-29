@@ -83,3 +83,32 @@ public sealed class CaseStatusToBrushConverter : IValueConverter
     }
     public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotSupportedException();
 }
+
+public sealed class StockMovementKindToTextConverter : IValueConverter
+{
+    public object Convert(object? value, Type t, object p, CultureInfo c)
+        => value is StockMovementKind k ? LocalizationService.Instance["Move_" + k] : "—";
+    public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}
+
+public sealed class StockMovementKindToBrushConverter : IValueConverter
+{
+    public object Convert(object? value, Type t, object p, CultureInfo c)
+    {
+        var key = value switch
+        {
+            StockMovementKind.Receipt => "SuccessBrush",
+            StockMovementKind.Issue => "WarningBrush",
+            _ => "GoldBrush"
+        };
+        return System.Windows.Application.Current.FindResource(key);
+    }
+    public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}
+
+public sealed class ExpenseCategoryToTextConverter : IValueConverter
+{
+    public object Convert(object? value, Type t, object p, CultureInfo c)
+        => value is ExpenseCategory e ? LocalizationService.Instance["Cat_" + e] : "—";
+    public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}

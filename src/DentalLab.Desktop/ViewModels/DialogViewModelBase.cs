@@ -12,6 +12,9 @@ public interface IDialogViewModel
 
 public sealed record OptionItem(int Id, string Name);
 
+/// <summary>Dropdown entry keyed by a string (e.g. a date-format pattern).</summary>
+public sealed record FormatOption(string Id, string Name);
+
 public abstract class DialogViewModelBase : ObservableObject, IDialogViewModel
 {
     public LocalizationService Loc => LocalizationService.Instance;
@@ -21,7 +24,7 @@ public abstract class DialogViewModelBase : ObservableObject, IDialogViewModel
     protected void RequestClose(bool saved) => CloseRequested?.Invoke(saved);
 
     /// <summary>Maps validator error codes to localized "Val_&lt;code&gt;" texts; unknown codes fall back to a generic message.</summary>
-    protected static string ErrorsToText(ValidationException ex)
+    public static string ErrorsToText(ValidationException ex)
     {
         var loc = LocalizationService.Instance;
         return string.Join("\n", ex.Errors.Select(e => loc.GetOrNull("Val_" + e.ErrorCode) ?? loc["Error_Generic"]).Distinct());

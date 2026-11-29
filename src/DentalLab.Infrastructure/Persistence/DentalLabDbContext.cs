@@ -20,6 +20,9 @@ public class DentalLabDbContext(DbContextOptions<DentalLabDbContext> options) : 
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
     public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<Supplier> Suppliers => Set<Supplier>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+    public DbSet<Expense> Expenses => Set<Expense>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -98,7 +101,53 @@ public class DentalLabDbContext(DbContextOptions<DentalLabDbContext> options) : 
             e.HasKey(x => x.Id);
             e.Property(x => x.Name).HasMaxLength(100).IsRequired();
             e.Property(x => x.NameAr).HasMaxLength(100);
+            e.Property(x => x.Unit).HasMaxLength(20);
+            e.Property(x => x.QuantityOnHand).HasPrecision(18, 2);
+            e.Property(x => x.ReorderLevel).HasPrecision(18, 2);
+            e.Property(x => x.AverageCost).HasPrecision(18, 2);
+            e.Ignore(x => x.IsLowStock);
+            e.Ignore(x => x.StockValue);
             e.HasIndex(x => x.Name).IsUnique();
+            e.HasIndex(x => x.SupplierId);
+            e.HasOne(x => x.Supplier).WithMany().HasForeignKey(x => x.SupplierId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<Supplier>(e =>
+        {
+            e.ToTable("Suppliers");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Name).HasMaxLength(150).IsRequired();
+            e.Property(x => x.NameAr).HasMaxLength(150);
+            e.Property(x => x.Phone).HasMaxLength(30);
+            e.Property(x => x.Notes).HasMaxLength(1000);
+            e.HasIndex(x => x.Name).IsUnique();
+        });
+
+        b.Entity<StockMovement>(e =>
+        {
+            e.ToTable("StockMovements");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Quantity).HasPrecision(18, 2);
+            e.Property(x => x.UnitCost).HasPrecision(18, 2);
+            e.Property(x => x.BalanceAfter).HasPrecision(18, 2);
+            e.Property(x => x.Note).HasMaxLength(300);
+            e.HasIndex(x => new { x.MaterialId, x.DateUtc });
+            e.HasOne(x => x.Material).WithMany().HasForeignKey(x => x.MaterialId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<Expense>(e =>
+        {
+            e.ToTable("Expenses");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Number).HasMaxLength(30).IsRequired();
+            e.Property(x => x.Amount).HasPrecision(18, 2);
+            e.Property(x => x.Description).HasMaxLength(300).IsRequired();
+            e.Property(x => x.Notes).HasMaxLength(1000);
+            e.HasIndex(x => x.Number).IsUnique();
+            e.HasIndex(x => x.Date);
+            e.HasIndex(x => x.Category);
+            e.HasIndex(x => x.SupplierId);
+            e.HasOne(x => x.Supplier).WithMany().HasForeignKey(x => x.SupplierId).OnDelete(DeleteBehavior.Restrict);
         });
 
         b.Entity<DoctorPrice>(e =>

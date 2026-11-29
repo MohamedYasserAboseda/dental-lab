@@ -10,4 +10,7 @@
     <conv:InvoiceStatusToTextConverter x:Key="InvoiceStatusText" />
     <conv:InvoiceStatusToBrushConverter x:Key="InvoiceStatusBrush" />
     <conv:PaymentMethodToTextConverter x:Key="MethodText" />
+    <conv:StockMovementKindToTextConverter x:Key="StockKindText" />
+    <conv:StockMovementKindToBrushConverter x:Key="StockKindBrush" />
+    <conv:ExpenseCategoryToTextConverter x:Key="ExpenseCategoryText" />
 </ResourceDictionary>

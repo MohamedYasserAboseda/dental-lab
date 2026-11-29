@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DentalLab.Application.Abstractions;
+using DentalLab.Application.Billing;
 using DentalLab.Application.Documents;
 
 using DentalLab.Application.Doctors;
@@ -123,5 +124,22 @@ public sealed partial class DoctorAccountsViewModel : ObservableObject
     {
         if (SelectedDoctor is not { } d) return;
         if (_dialogs.ShowDialog(new AdjustmentEditorViewModel(_billing, _log, d.Id, d.FullName)) == true) await LoadAsync();
+    }
+
+    /// <summary>One-tap settle: posts an adjustment equal to the open balance so the account closes at zero.</summary>
+    [RelayCommand]
+    private async Task SettleAccountAsync()
+    {
+        if (SelectedDoctor is not { } d) return;
+        if (d.Balance == 0) { _dialogs.Confirm(Loc["Accounts_SettleTitle"], Loc["Accounts_AlreadySettled"], Loc["Common_Close"]); return; }
+        if (!_dialogs.Confirm(Loc["Accounts_SettleTitle"],
+                string.Format(Loc["Accounts_SettleHint"], d.FullName, d.Balance.ToString("N2", Inv)),
+                Loc["Accounts_Settle"])) return;
+        try
+        {
+            await _billing.AddAdjustmentAsync(new AdjustmentInput(d.Id, -d.Balance, Loc["Accounts_SettleNote"]));
+            await LoadAsync();
+        }
+        catch (Exception ex) { _log.LogError(ex, "Settling account failed"); }
     }
 }

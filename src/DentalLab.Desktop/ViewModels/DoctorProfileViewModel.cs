@@ -20,8 +20,7 @@ public sealed class StatementLineItem(StatementLine line)
 {
     private static string Money(decimal v) => v == 0 ? "" : v.ToString("N2", CultureInfo.InvariantCulture);
 
-    public string DateText { get; } = DateTime.SpecifyKind(line.DateUtc, DateTimeKind.Utc).ToLocalTime()
-        .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+    public string DateText { get; } = UiDateFormats.FmtDateTime(DateTime.SpecifyKind(line.DateUtc, DateTimeKind.Utc).ToLocalTime());
     public LedgerEntryType Type { get; } = line.Type;
     public string Description { get; } = line.Description ?? "";
     public string DebitText { get; } = Money(line.Debit);
@@ -69,8 +68,7 @@ public sealed partial class DoctorProfileViewModel : ObservableObject
     public string AddressText => Fallback(Details?.Address);
     public string NotesText => Fallback(Details?.Notes);
     public string RegisteredText => Details is null ? "" :
-        DateTime.SpecifyKind(Details.RegisteredUtc, DateTimeKind.Utc).ToLocalTime()
-            .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        UiDateFormats.Fmt(DateTime.SpecifyKind(Details.RegisteredUtc, DateTimeKind.Utc).ToLocalTime());
     public string ToggleActiveText => Loc[Details?.IsActive == true ? "Profile_Deactivate" : "Profile_Activate"];
     public bool HasNoLines => Lines.Count == 0;
     public string BackGlyph => Loc.Language == AppLanguage.Arabic ? "\uE72A" : "\uE72B";

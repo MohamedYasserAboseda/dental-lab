@@ -16,7 +16,7 @@ public sealed class BackupRow(BackupInfo info)
 {
     public BackupInfo Info => info;
     public string FileName => info.FileName;
-    public string DateText => DateTime.SpecifyKind(info.CreatedUtc, DateTimeKind.Utc).ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+    public string DateText => UiDateFormats.FmtDateTime(DateTime.SpecifyKind(info.CreatedUtc, DateTimeKind.Utc).ToLocalTime());
     public string KindText => LocalizationService.Instance["Backup_Kind_" + info.Kind];
     public string SizeText => info.SizeBytes switch
     {
@@ -29,8 +29,9 @@ public sealed class BackupRow(BackupInfo info)
 public sealed partial class BackupViewModel : ObservableObject
 {
     private readonly IBackupService _backup;
+    private readonly IDialogService _dialogs;
+    private readonly ToastService _toasts;
     private readonly ILogger _log;
-    private BackupRow? _pending;
     private bool _loadingSettings;
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -43,18 +44,16 @@ public sealed partial class BackupViewModel : ObservableObject
     [ObservableProperty] private int _retentionCount = 14;
     [ObservableProperty] private bool _compress = true;
     [ObservableProperty] private bool _isBusy;
-    [ObservableProperty] private bool _isConfirmOpen;
     [ObservableProperty] private bool _isRestartNeeded;
     [ObservableProperty] private string _statusText = string.Empty;
     [ObservableProperty] private bool _statusIsError;
-    [ObservableProperty] private string _confirmFileName = string.Empty;
 
     public bool HasNoBackups => Items.Count == 0;
     public bool HasStatus => !string.IsNullOrEmpty(StatusText);
 
-    public BackupViewModel(IBackupService backup, ILoggerFactory loggers)
+    public BackupViewModel(IBackupService backup, IDialogService dialogs, ToastService toasts, ILoggerFactory loggers)
     {
-        _backup = backup; _log = loggers.CreateLogger<BackupViewModel>();
+        _backup = backup; _dialogs = dialogs; _toasts = toasts; _log = loggers.CreateLogger<BackupViewModel>();
         foreach (var h in new[] { 6, 12, 24, 48, 168 }) IntervalOptions.Add(new OptionItem(h, string.Format(Loc["Backup_Hours"], h)));
         foreach (var c in new[] { 7, 14, 30, 60, 100 }) RetentionOptions.Add(new OptionItem(c, c.ToString(CultureInfo.InvariantCulture)));
     }
@@ -108,6 +107,7 @@ public sealed partial class BackupViewModel : ObservableObject
         {
             var info = await _backup.CreateBackupAsync(BackupKind.Manual);
             Say(string.Format(Loc["Backup_Created"], info.FileName));
+            _toasts.Success(Loc["Toast_BackupCreated"]);
             await RefreshAsync();
         }
         catch (Exception ex) { _log.LogError(ex, "Creating a backup failed"); Say(Loc["Backup_Error"], true); }
@@ -142,35 +142,24 @@ public sealed partial class BackupViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void StartRestore(BackupRow? row)
+    private async Task RestoreAsync(BackupRow? row)
     {
         if (row is null) return;
-        _pending = row;
-        ConfirmFileName = row.FileName;
-        IsConfirmOpen = true;
-    }
-
-    [RelayCommand] private void CancelRestore() => IsConfirmOpen = false;
-
-    [RelayCommand]
-    private async Task ConfirmRestoreAsync()
-    {
-        if (_pending is null) return;
+        if (!_dialogs.Confirm(Loc["Backup_RestoreTitle"], $"{row.FileName}\n\n{Loc["Backup_RestoreWarning"]}",
+                Loc["Backup_RestoreConfirm"], danger: true)) return;
         IsBusy = true; Say(Loc["Backup_Working"]);
         try
         {
-            await _backup.ScheduleRestoreAsync(_pending.Info.FullPath);
-            IsConfirmOpen = false;
+            await _backup.ScheduleRestoreAsync(row.Info.FullPath);
             IsRestartNeeded = true;
             Say(Loc["Backup_RestoreScheduled"]);
             await RefreshAsync();
         }
         catch (InvalidOperationException ex) when (ex.Message.StartsWith("Backup is not valid: ", StringComparison.Ordinal))
         {
-            IsConfirmOpen = false;
             Say(Loc.GetOrNull("Backup_Verify_" + ex.Message["Backup is not valid: ".Length..]) ?? Loc["Backup_Error"], true);
         }
-        catch (Exception ex) { _log.LogError(ex, "Scheduling a restore failed"); IsConfirmOpen = false; Say(Loc["Backup_Error"], true); }
+        catch (Exception ex) { _log.LogError(ex, "Scheduling a restore failed"); Say(Loc["Backup_Error"], true); }
         finally { IsBusy = false; }
     }
 

@@ -76,7 +76,7 @@
   <data name="Ledger_Charge" xml:space="preserve"><value>استحقاق</value></data>
   <data name="Ledger_Payment" xml:space="preserve"><value>دفعة</value></data>
   <data name="Ledger_Adjustment" xml:space="preserve"><value>تسوية</value></data>
-  <data name="Ledger_Reversal" xml:space="preserve"><value>عكس قيد</value></data>
+  <data name="Ledger_Reversal" xml:space="preserve"><value>قيد ملغي</value></data>
   <data name="Val_NameRequired" xml:space="preserve"><value>اسم الطبيب مطلوب.</value></data>
   <data name="Val_NameTooLong" xml:space="preserve"><value>الاسم طويل جداً (الحد الأقصى 150 حرفاً).</value></data>
   <data name="Val_EmailInvalid" xml:space="preserve"><value>البريد الإلكتروني غير صحيح.</value></data>
@@ -220,10 +220,10 @@
   <data name="Invoice_To" xml:space="preserve"><value>إلى تاريخ (yyyy-MM-dd)</value></data>
   <data name="Invoice_LoadCases" xml:space="preserve"><value>عرض الحالات</value></data>
   <data name="Invoice_SelectAll" xml:space="preserve"><value>تحديد الكل</value></data>
-  <data name="Invoice_NoUnbilled" xml:space="preserve"><value>لا توجد حالات غير مفوترة لهذا الطبيب في هذه الفترة.</value></data>
+  <data name="Invoice_NoUnbilled" xml:space="preserve"><value>لا توجد حالات بدون فاتورة لهذا الطبيب في هذه الفترة.</value></data>
   <data name="Invoice_Description" xml:space="preserve"><value>الوصف (اختياري)</value></data>
   <data name="Invoice_Create" xml:space="preserve"><value>إنشاء الفاتورة</value></data>
-  <data name="Invoice_Lines" xml:space="preserve"><value>الحالات المفوترة</value></data>
+  <data name="Invoice_Lines" xml:space="preserve"><value>حالات الفاتورة</value></data>
   <data name="Invoice_Payments" xml:space="preserve"><value>المدفوعات</value></data>
   <data name="Invoice_RecordPayment" xml:space="preserve"><value>تسجيل دفعة</value></data>
   <data name="Invoice_Void" xml:space="preserve"><value>إلغاء الفاتورة</value></data>
@@ -231,15 +231,15 @@
   <data name="Invoice_Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Invoice_VoidedInfo" xml:space="preserve"><value>تم إلغاء هذه الفاتورة وعكس قيدها في حساب الطبيب.</value></data>
   <data name="Invoice_ReversePayment" xml:space="preserve"><value>عكس</value></data>
-  <data name="Invoice_Reversed" xml:space="preserve"><value>معكوسة</value></data>
+  <data name="Invoice_Reversed" xml:space="preserve"><value>ملغاة</value></data>
   <data name="Details_Invoiced" xml:space="preserve"><value>تمت فوترتها</value></data>
   <data name="Details_CreateInvoice" xml:space="preserve"><value>إنشاء فاتورة</value></data>
   <data name="Payments_Add" xml:space="preserve"><value>تسجيل دفعة</value></data>
   <data name="Payments_Search" xml:space="preserve"><value>ابحث برقم الإيصال أو الطبيب…</value></data>
   <data name="Payments_Empty" xml:space="preserve"><value>لا توجد مدفوعات بعد.</value></data>
   <data name="Payments_NoResults" xml:space="preserve"><value>لا توجد مدفوعات مطابقة.</value></data>
-  <data name="Payments_ReverseTitle" xml:space="preserve"><value>عكس الدفعة</value></data>
-  <data name="Payments_ReverseHint" xml:space="preserve"><value>لا يُحذف شيء: يبقى القيد الأصلي في السجل ويُضاف قيد عكسي لحساب الطبيب.</value></data>
+  <data name="Payments_ReverseTitle" xml:space="preserve"><value>إلغاء الدفعة</value></data>
+  <data name="Payments_ReverseHint" xml:space="preserve"><value>الإلغاء لا يحذف الدفعة: يبقى أصلها في السجل، ويُسجَّل قيد معاكس بنفس المبلغ يرجّع أثرها على حساب الطبيب.</value></data>
   <data name="Payment_Title" xml:space="preserve"><value>تسجيل دفعة</value></data>
   <data name="Payment_OnAccount" xml:space="preserve"><value>— على الحساب (بدون فاتورة) —</value></data>
   <data name="Field_Invoice" xml:space="preserve"><value>الفاتورة</value></data>
@@ -262,7 +262,7 @@
   <data name="Adjust_Hint" xml:space="preserve"><value>الموجب يزيد المستحق على الطبيب والسالب يخفضه. الوصف مطلوب ولا يمكن تعديل القيد لاحقاً.</value></data>
   <data name="Val_CasesRequired" xml:space="preserve"><value>اختر حالة واحدة على الأقل.</value></data>
   <data name="Val_CaseNotFound" xml:space="preserve"><value>إحدى الحالات المحددة غير موجودة لهذا الطبيب.</value></data>
-  <data name="Val_AlreadyInvoiced" xml:space="preserve"><value>إحدى الحالات مفوترة بالفعل.</value></data>
+  <data name="Val_AlreadyInvoiced" xml:space="preserve"><value>إحدى الحالات لها فاتورة بالفعل.</value></data>
   <data name="Val_CaseCancelled" xml:space="preserve"><value>لا يمكن فوترة حالة ملغاة.</value></data>
   <data name="Val_InvoiceTotalInvalid" xml:space="preserve"><value>إجمالي الفاتورة يجب أن يكون أكبر من صفر (راجع أسعار الحالات).</value></data>
   <data name="Val_AmountInvalid" xml:space="preserve"><value>أدخل مبلغاً صحيحاً.</value></data>
@@ -274,7 +274,7 @@
   <data name="Val_InvoiceVoided" xml:space="preserve"><value>هذه الفاتورة ملغاة.</value></data>
   <data name="Val_AlreadyVoided" xml:space="preserve"><value>الفاتورة ملغاة بالفعل.</value></data>
   <data name="Val_InvoiceHasPayments" xml:space="preserve"><value>اعكس مدفوعات الفاتورة قبل إلغائها.</value></data>
-  <data name="Val_AlreadyReversed" xml:space="preserve"><value>هذه الدفعة معكوسة بالفعل.</value></data>
+  <data name="Val_AlreadyReversed" xml:space="preserve"><value>هذه الدفعة ملغاة بالفعل.</value></data>
   <data name="Val_DescriptionRequired" xml:space="preserve"><value>الوصف مطلوب.</value></data>
   <data name="Val_CaseInvoiced" xml:space="preserve"><value>لا يمكن تعديل أو إلغاء حالة تمت فوترتها.</value></data>
   <data name="Dash_Refresh" xml:space="preserve"><value>تحديث</value></data>
@@ -295,9 +295,9 @@
   <data name="Card_BilledMonth" xml:space="preserve"><value>إيراد الشهر</value></data>
   <data name="Card_CollectedMonth" xml:space="preserve"><value>المحصّل هذا الشهر</value></data>
   <data name="Card_Outstanding" xml:space="preserve"><value>أرصدة مستحقة</value></data>
-  <data name="Card_BilledRange" xml:space="preserve"><value>المفوتر (الفترة المحددة)</value></data>
+  <data name="Card_BilledRange" xml:space="preserve"><value>الفواتير (الفترة المحددة)</value></data>
   <data name="Chart_Revenue" xml:space="preserve"><value>الإيراد الشهري</value></data>
-  <data name="Chart_Billed" xml:space="preserve"><value>المفوتر</value></data>
+  <data name="Chart_Billed" xml:space="preserve"><value>الفواتير</value></data>
   <data name="Chart_Collected" xml:space="preserve"><value>المحصّل</value></data>
   <data name="Chart_CasesStatus" xml:space="preserve"><value>الحالات حسب المرحلة (الفترة المحددة)</value></data>
   <data name="Chart_CasesVolume" xml:space="preserve"><value>حجم الحالات الشهري</value></data>
@@ -307,7 +307,7 @@
   <data name="Dash_Upcoming" xml:space="preserve"><value>مواعيد التسليم القادمة</value></data>
   <data name="Dash_Activity" xml:space="preserve"><value>آخر نشاط على الحالات</value></data>
   <data name="Dash_NoData" xml:space="preserve"><value>لا توجد بيانات بعد.</value></data>
-  <data name="Dash_RevenueNote" xml:space="preserve"><value>الإيراد = المبالغ المفوترة (بدون الفواتير الملغاة). المحصّل = الدفعات المستلمة (بدون المعكوسة). المستحق = الأرصدة المطلوبة من الأطباء.</value></data>
+  <data name="Dash_RevenueNote" xml:space="preserve"><value>الإيراد = إجمالي الفواتير (بدون الفواتير الملغاة). المحصّل = الدفعات المستلمة (بدون الملغاة). المستحق = الأرصدة المطلوبة من الأطباء.</value></data>
   <data name="Backup_Create" xml:space="preserve"><value>إنشاء نسخة احتياطية الآن</value></data>
   <data name="Backup_Check" xml:space="preserve"><value>فحص سلامة قاعدة البيانات</value></data>
   <data name="Backup_OpenFolder" xml:space="preserve"><value>فتح مجلد النسخ</value></data>
@@ -421,4 +421,189 @@
   <data name="Patient_HistoryTitle" xml:space="preserve"><value>حالات المريض</value></data>
   <data name="Patient_NoCases" xml:space="preserve"><value>لا توجد حالات لهذا المريض بعد.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Settings_Numbering" xml:space="preserve"><value>الترقيم والتواريخ</value></data>
+  <data name="Settings_CasePrefix" xml:space="preserve"><value>بادئة رقم الحالة</value></data>
+  <data name="Settings_InvoicePrefix" xml:space="preserve"><value>بادئة رقم الفاتورة</value></data>
+  <data name="Settings_ReceiptPrefix" xml:space="preserve"><value>بادئة رقم الإيصال</value></data>
+  <data name="Settings_NumberingHint" xml:space="preserve"><value>الأرقام تتكوّن من بادئة-سنة-تسلسل، مثل C-2026-000123. حروف وأرقام فقط حتى 8 أحرف. السجلات الجديدة تأخذ البادئة الجديدة، والأرقام الحالية لا تتغير.</value></data>
+  <data name="Settings_DateFormat" xml:space="preserve"><value>تنسيق التاريخ</value></data>
+  <data name="Settings_NumberingSaved" xml:space="preserve"><value>تم حفظ إعدادات الترقيم</value></data>
+  <data name="Val_PrefixInvalid" xml:space="preserve"><value>استخدم من 1 إلى 8 حروف أو أرقام لكل بادئة (بدون شرطات أو مسافات).</value></data>
+  <data name="Toast_CaseSaved" xml:space="preserve"><value>تم حفظ الحالة</value></data>
+  <data name="Toast_InvoiceCreated" xml:space="preserve"><value>تم إنشاء الفاتورة</value></data>
+  <data name="Toast_PaymentRecorded" xml:space="preserve"><value>تم تسجيل الدفعة</value></data>
+  <data name="Toast_DoctorSaved" xml:space="preserve"><value>تم حفظ الطبيب</value></data>
+  <data name="Toast_PatientSaved" xml:space="preserve"><value>تم حفظ المريض</value></data>
+  <data name="Toast_CatalogSaved" xml:space="preserve"><value>تم حفظ عنصر الكتالوج</value></data>
+  <data name="Toast_SettingsSaved" xml:space="preserve"><value>تم حفظ الإعدادات</value></data>
+  <data name="Toast_BackupCreated" xml:space="preserve"><value>تم إنشاء النسخة الاحتياطية</value></data>
+  <data name="Toast_AttachmentRemoved" xml:space="preserve"><value>تم حذف المرفق</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Common_View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Lab_LogoHint" xml:space="preserve"><value>بيظهر فوق في القايمة الجانبية وعلى الفواتير والمستندات المطبوعة.</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Inventory_AddItem" xml:space="preserve"><value>صنف جديد</value></data>
+  <data name="Inventory_Search" xml:space="preserve"><value>بحث بالاسم</value></data>
+  <data name="Inventory_Empty" xml:space="preserve"><value>لا توجد أصناف في المخزن بعد. أضف أول صنف.</value></data>
+  <data name="Inventory_NoResults" xml:space="preserve"><value>لا توجد أصناف مطابقة.</value></data>
+  <data name="Inventory_LowStockOnly" xml:space="preserve"><value>الناقص فقط</value></data>
+  <data name="Inventory_Receive" xml:space="preserve"><value>إضافة للمخزن</value></data>
+  <data name="Inventory_Issue" xml:space="preserve"><value>صرف من المخزن</value></data>
+  <data name="Inventory_Adjust" xml:space="preserve"><value>جرد</value></data>
+  <data name="Inventory_History" xml:space="preserve"><value>حركة المخزون</value></data>
+  <data name="Inventory_NewTitle" xml:space="preserve"><value>صنف مخزون جديد</value></data>
+  <data name="Inventory_EditTitle" xml:space="preserve"><value>تعديل صنف المخزون</value></data>
+  <data name="Card_InventoryItems" xml:space="preserve"><value>الأصناف</value></data>
+  <data name="Card_LowStock" xml:space="preserve"><value>أصناف ناقصة</value></data>
+  <data name="Card_StockValue" xml:space="preserve"><value>قيمة المخزون</value></data>
+  <data name="Col_Item" xml:space="preserve"><value>الصنف</value></data>
+  <data name="Col_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Col_OnHand" xml:space="preserve"><value>المتاح</value></data>
+  <data name="Col_Reorder" xml:space="preserve"><value>حد الطلب</value></data>
+  <data name="Col_AvgCost" xml:space="preserve"><value>متوسط التكلفة</value></data>
+  <data name="Col_StockValue" xml:space="preserve"><value>القيمة</value></data>
+  <data name="Col_Supplier" xml:space="preserve"><value>المورد</value></data>
+  <data name="Col_Movement" xml:space="preserve"><value>الحركة</value></data>
+  <data name="Col_Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Col_UnitCost" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="Col_BalanceAfter" xml:space="preserve"><value>الرصيد بعدها</value></data>
+  <data name="Col_Items" xml:space="preserve"><value>الأصناف</value></data>
+  <data name="Col_ExpenseNumber" xml:space="preserve"><value>الرقم</value></data>
+  <data name="Col_Category" xml:space="preserve"><value>البند</value></data>
+  <data name="Field_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Field_ReorderLevel" xml:space="preserve"><value>حد إعادة الطلب</value></data>
+  <data name="Field_Supplier" xml:space="preserve"><value>المورد</value></data>
+  <data name="Stock_ReceiveTitle" xml:space="preserve"><value>إضافة للمخزن</value></data>
+  <data name="Stock_IssueTitle" xml:space="preserve"><value>صرف من المخزن</value></data>
+  <data name="Stock_AdjustTitle" xml:space="preserve"><value>جرد المخزون</value></data>
+  <data name="Stock_Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Stock_CountedQuantity" xml:space="preserve"><value>الكمية بعد الجرد</value></data>
+  <data name="Stock_UnitCost" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="Stock_OnHand" xml:space="preserve"><value>المتاح:</value></data>
+  <data name="Stock_AdjustHint" xml:space="preserve"><value>اكتب الكمية اللي لقيتها في الجرد الفعلي. الفرق هيتسجل في حركة المخزون.</value></data>
+  <data name="Stock_HistoryTitle" xml:space="preserve"><value>حركة المخزون — {0}</value></data>
+  <data name="Stock_HistoryEmpty" xml:space="preserve"><value>لا توجد حركات مخزون بعد.</value></data>
+  <data name="Move_Receipt" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Move_Issue" xml:space="preserve"><value>صرف</value></data>
+  <data name="Move_Adjustment" xml:space="preserve"><value>تسوية جرد</value></data>
+  <data name="Suppliers_Add" xml:space="preserve"><value>مورد جديد</value></data>
+  <data name="Suppliers_Search" xml:space="preserve"><value>بحث عن مورد</value></data>
+  <data name="Suppliers_Empty" xml:space="preserve"><value>لا يوجد موردون بعد. أضف أول مورد.</value></data>
+  <data name="Suppliers_NoResults" xml:space="preserve"><value>لا يوجد موردون مطابقون.</value></data>
+  <data name="Supplier_NewTitle" xml:space="preserve"><value>مورد جديد</value></data>
+  <data name="Supplier_EditTitle" xml:space="preserve"><value>تعديل المورد</value></data>
+  <data name="Expenses_Add" xml:space="preserve"><value>مصروف جديد</value></data>
+  <data name="Expenses_Search" xml:space="preserve"><value>بحث في المصروفات</value></data>
+  <data name="Expenses_Empty" xml:space="preserve"><value>لا توجد مصروفات في هذه الفترة. أضف أول مصروف.</value></data>
+  <data name="Expenses_NoResults" xml:space="preserve"><value>لا توجد مصروفات مطابقة.</value></data>
+  <data name="Expense_NewTitle" xml:space="preserve"><value>مصروف جديد</value></data>
+  <data name="Expense_EditTitle" xml:space="preserve"><value>تعديل المصروف</value></data>
+  <data name="Expense_DeleteTitle" xml:space="preserve"><value>حذف المصروف</value></data>
+  <data name="Expense_DeleteHint" xml:space="preserve"><value>سيتم حذف المصروف {0} بقيمة {1} نهائياً. هل تريد المتابعة؟</value></data>
+  <data name="Card_ExpensesTotal" xml:space="preserve"><value>إجمالي المصروفات</value></data>
+  <data name="Card_ExpensesCount" xml:space="preserve"><value>عدد المصروفات</value></data>
+  <data name="Period_LastMonth" xml:space="preserve"><value>الشهر الماضي</value></data>
+  <data name="Cat_Materials" xml:space="preserve"><value>خامات</value></data>
+  <data name="Cat_Rent" xml:space="preserve"><value>إيجار</value></data>
+  <data name="Cat_Salaries" xml:space="preserve"><value>رواتب</value></data>
+  <data name="Cat_Utilities" xml:space="preserve"><value>كهرباء ومياه</value></data>
+  <data name="Cat_Equipment" xml:space="preserve"><value>معدات</value></data>
+  <data name="Cat_Maintenance" xml:space="preserve"><value>صيانة</value></data>
+  <data name="Cat_Transport" xml:space="preserve"><value>انتقالات</value></data>
+  <data name="Cat_Marketing" xml:space="preserve"><value>تسويق</value></data>
+  <data name="Cat_Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Toast_InventorySaved" xml:space="preserve"><value>تم حفظ الصنف</value></data>
+  <data name="Toast_StockReceived" xml:space="preserve"><value>تمت إضافة الكمية للمخزن</value></data>
+  <data name="Toast_StockIssued" xml:space="preserve"><value>تم صرف الكمية من المخزن</value></data>
+  <data name="Toast_StockAdjusted" xml:space="preserve"><value>تم حفظ الجرد</value></data>
+  <data name="Toast_SupplierSaved" xml:space="preserve"><value>تم حفظ المورد</value></data>
+  <data name="Toast_ExpenseSaved" xml:space="preserve"><value>تم حفظ المصروف</value></data>
+  <data name="Toast_ExpenseDeleted" xml:space="preserve"><value>تم حذف المصروف</value></data>
+  <data name="Val_StockQuantity" xml:space="preserve"><value>الكمية يجب أن تكون أكبر من صفر.</value></data>
+  <data name="Val_ReorderRange" xml:space="preserve"><value>حد إعادة الطلب لا يمكن أن يكون سالباً.</value></data>
+  <data name="Val_UnitCostRange" xml:space="preserve"><value>سعر الوحدة غير صحيح.</value></data>
+  <data name="Val_UnitTooLong" xml:space="preserve"><value>اسم الوحدة طويل جداً.</value></data>
+  <data name="Val_MaterialRequired" xml:space="preserve"><value>اختر الصنف.</value></data>
+  <data name="Val_MaterialNotFound" xml:space="preserve"><value>هذا الصنف غير موجود.</value></data>
+  <data name="Val_SupplierNotFound" xml:space="preserve"><value>هذا المورد غير موجود.</value></data>
+  <data name="Val_InsufficientStock" xml:space="preserve"><value>الكمية المطلوبة أكبر من المتاح في المخزن.</value></data>
+  <data name="Val_NoStockChange" xml:space="preserve"><value>الكمية بعد الجرد مطابقة للمتاح بالفعل.</value></data>
+  <data name="Val_CategoryInvalid" xml:space="preserve"><value>اختر البند.</value></data>
+  <data name="Val_AmountRange" xml:space="preserve"><value>المبلغ يجب أن يكون أكبر من صفر.</value></data>
+  <data name="Val_DescriptionTooLong" xml:space="preserve"><value>البيان طويل جداً.</value></data>
+  <data name="Val_ExpenseNotFound" xml:space="preserve"><value>هذا المصروف غير موجود.</value></data>
+  <data name="Rep_Title" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Rep_Period" xml:space="preserve"><value>الفترة</value></data>
+  <data name="Rep_Custom" xml:space="preserve"><value>مخصص</value></data>
+  <data name="Rep_From" xml:space="preserve"><value>من</value></data>
+  <data name="Rep_To" xml:space="preserve"><value>إلى</value></data>
+  <data name="Rep_Doctor" xml:space="preserve"><value>الطبيب</value></data>
+  <data name="Rep_LastYear" xml:space="preserve"><value>السنة الماضية</value></data>
+  <data name="Rep_ExportPdf" xml:space="preserve"><value>تصدير PDF</value></data>
+  <data name="Rep_ExportExcel" xml:space="preserve"><value>تصدير Excel</value></data>
+  <data name="Rep_Card_Billed" xml:space="preserve"><value>الإيرادات (الفواتير)</value></data>
+  <data name="Rep_Card_Collected" xml:space="preserve"><value>المحصّل</value></data>
+  <data name="Rep_Card_Expenses" xml:space="preserve"><value>المصروفات</value></data>
+  <data name="Rep_Card_MaterialCost" xml:space="preserve"><value>تكلفة الخامات المستهلكة</value></data>
+  <data name="Rep_Card_Profit" xml:space="preserve"><value>صافي الربح</value></data>
+  <data name="Rep_Card_OpenInvoices" xml:space="preserve"><value>فواتير غير مسددة</value></data>
+  <data name="Rep_ProfitHint" xml:space="preserve"><value>الإيرادات - المصروفات - تكلفة الخامات</value></data>
+  <data name="Rep_ProfitHidden" xml:space="preserve"><value>اختر (كل الأطباء) لحساب الربح</value></data>
+  <data name="Rep_ScopeNote" xml:space="preserve"><value>الإيرادات والتحصيل والحالات للطبيب المختار؛ المصروفات وتكلفة الخامات على مستوى المعمل كله.</value></data>
+  <data name="Rep_DoubleCountNote" xml:space="preserve"><value>لو بتسجل شراء الخامات كمصروف بند (خامات) وفي نفس الوقت بتدخلها المخزن، التكلفة بتتحسب مرتين. استخدم طريقة واحدة.</value></data>
+  <data name="Rep_Chart" xml:space="preserve"><value>الإيرادات والتحصيل والمصروفات</value></data>
+  <data name="Rep_ExpensesByCategory" xml:space="preserve"><value>المصروفات حسب البند</value></data>
+  <data name="Rep_Doctors" xml:space="preserve"><value>أداء الأطباء</value></data>
+  <data name="Rep_OpenInvoices" xml:space="preserve"><value>فواتير غير مسددة (أعمار الديون)</value></data>
+  <data name="Rep_Materials" xml:space="preserve"><value>الخامات المستهلكة والمخزون</value></data>
+  <data name="Rep_Statuses" xml:space="preserve"><value>الحالات حسب المرحلة</value></data>
+  <data name="Rep_Summary" xml:space="preserve"><value>الملخص</value></data>
+  <data name="Rep_InventoryLine" xml:space="preserve"><value>{0} صنف · {1} تحت الحد · القيمة {2}</value></data>
+  <data name="Rep_NoData" xml:space="preserve"><value>لا توجد بيانات في الفترة دي</value></data>
+  <data name="Rep_Exported" xml:space="preserve"><value>التقرير اتحفظ</value></data>
+  <data name="Rep_ExportError" xml:space="preserve"><value>تعذّر حفظ التقرير</value></data>
+  <data name="Rep_Col_Age" xml:space="preserve"><value>عدد الأيام</value></data>
+  <data name="Rep_Col_IssuedQty" xml:space="preserve"><value>المصروف</value></data>
+  <data name="Rep_Col_IssuedCost" xml:space="preserve"><value>التكلفة</value></data>
+  <data name="Rep_Col_Billed" xml:space="preserve"><value>الفواتير</value></data>
+  <data name="Rep_Col_Collected" xml:space="preserve"><value>المحصّل</value></data>
+  <data name="Rep_Col_Value" xml:space="preserve"><value>القيمة</value></data>
+  <data name="Rep_Col_Count" xml:space="preserve"><value>العدد</value></data>
+  <data name="Rep_Bucket_0_30" xml:space="preserve"><value>0-30 يوم</value></data>
+  <data name="Rep_Bucket_31_60" xml:space="preserve"><value>31-60 يوم</value></data>
+  <data name="Rep_Bucket_61_90" xml:space="preserve"><value>61-90 يوم</value></data>
+  <data name="Rep_Bucket_90" xml:space="preserve"><value>أكثر من 90 يوم</value></data>
+  <data name="Rep_Aging" xml:space="preserve"><value>أعمار الديون</value></data>
+  <data name="Col_Doctor" xml:space="preserve"><value>الطبيب</value></data>
+  <data name="Doctor_DeleteTitle" xml:space="preserve"><value>حذف الطبيب</value></data>
+  <data name="Doctor_DeleteHint" xml:space="preserve"><value>سيتم حذف الطبيب «{0}» نهائياً. هل تريد المتابعة؟</value></data>
+  <data name="Toast_DoctorDeleted" xml:space="preserve"><value>تم حذف الطبيب</value></data>
+  <data name="Val_DoctorHasHistory" xml:space="preserve"><value>لا يمكن حذف هذا الطبيب لأن له حالات أو حساب أو فواتير مسجلة. لإخفائه من القوائم اجعله «غير نشط» من شاشة التعديل.</value></data>
+  <data name="Patient_DeleteTitle" xml:space="preserve"><value>حذف المريض</value></data>
+  <data name="Patient_DeleteHint" xml:space="preserve"><value>سيتم حذف المريض «{0}» نهائياً. هل تريد المتابعة؟</value></data>
+  <data name="Toast_PatientDeleted" xml:space="preserve"><value>تم حذف المريض</value></data>
+  <data name="Val_PatientHasHistory" xml:space="preserve"><value>لا يمكن حذف هذا المريض لأن له حالات مسجلة.</value></data>
+  <data name="Inventory_DeleteTitle" xml:space="preserve"><value>حذف الصنف</value></data>
+  <data name="Inventory_DeleteHint" xml:space="preserve"><value>سيتم حذف الصنف «{0}» نهائياً. هل تريد المتابعة؟</value></data>
+  <data name="Toast_InventoryDeleted" xml:space="preserve"><value>تم حذف الصنف</value></data>
+  <data name="Val_MaterialHasHistory" xml:space="preserve"><value>لا يمكن حذف هذا الصنف لأن عليه حركات مخزون أو لأنه مستخدم في حالات. لإخفائه اجعله «غير نشط» من شاشة التعديل.</value></data>
+  <data name="Supplier_DeleteTitle" xml:space="preserve"><value>حذف المورد</value></data>
+  <data name="Supplier_DeleteHint" xml:space="preserve"><value>سيتم حذف المورد «{0}» نهائياً. هل تريد المتابعة؟</value></data>
+  <data name="Toast_SupplierDeleted" xml:space="preserve"><value>تم حذف المورد</value></data>
+  <data name="Val_SupplierHasHistory" xml:space="preserve"><value>لا يمكن حذف هذا المورد لأنه مرتبط بأصناف أو مصروفات مسجلة. لإخفائه اجعله «غير نشط» من شاشة التعديل.</value></data>
+  <data name="Accounts_Settle" xml:space="preserve"><value>تصفية الحساب</value></data>
+  <data name="Accounts_SettleTitle" xml:space="preserve"><value>تصفية الحساب</value></data>
+  <data name="Accounts_SettleHint" xml:space="preserve"><value>الرصيد الحالي لـ«{0}» هو {1}. سيُسجَّل قيد تسوية يجعل الرصيد صفراً. هل تريد المتابعة؟</value></data>
+  <data name="Accounts_SettleNote" xml:space="preserve"><value>تصفية حساب</value></data>
+  <data name="Accounts_AlreadySettled" xml:space="preserve"><value>رصيد هذا الحساب صفر بالفعل.</value></data>
+  <data name="Toast_AccountSettled" xml:space="preserve"><value>تمت تصفية الحساب</value></data>
+  <data name="Reset_SectionTitle" xml:space="preserve"><value>منطقة الخطر</value></data>
+  <data name="Reset_SectionHint" xml:space="preserve"><value>يمسح كل بيانات التشغيل: الحالات والفواتير والدفعات والحسابات والأطباء والمرضى والمصروفات والموردين وحركات المخزون وأنواع التركيبات وملفات الحالات، ثم يعيد قائمة المواد الافتراضية برصيد صفر. اسم المعمل وشعاره وإعداداته لا تتغير.</value></data>
+  <data name="Reset_Button" xml:space="preserve"><value>مسح بيانات التجربة</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>مسح كل البيانات</value></data>
+  <data name="Reset_Hint" xml:space="preserve"><value>لا يمكن التراجع عن هذه الخطوة، لكن سيُحفظ نسخة احتياطية كاملة تلقائياً قبل المسح. اكتب كلمة «{0}» للتأكيد.</value></data>
+  <data name="Reset_ConfirmButton" xml:space="preserve"><value>مسح نهائي</value></data>
+  <data name="Reset_InProgress" xml:space="preserve"><value>جاري أخذ نسخة احتياطية ثم المسح...</value></data>
+  <data name="Toast_DataCleared" xml:space="preserve"><value>تم مسح البيانات وحفظ نسخة احتياطية</value></data>
+  <data name="Reset_RestartHint" xml:space="preserve"><value>تم مسح كل البيانات بنجاح. أغلق البرنامج وافتحه من جديد لترى الشاشات فارغة.</value></data>
 </root>

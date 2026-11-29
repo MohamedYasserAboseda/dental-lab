@@ -67,6 +67,7 @@
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                 <Button Style="{StaticResource GhostButton}" Content="{Binding Loc[Doc_PrintStatement]}" Command="{Binding PrintStatementCommand}" Margin="0,0,10,0" />
+                                <Button Style="{StaticResource GhostButton}" Content="{Binding Loc[Accounts_Settle]}" Command="{Binding SettleAccountCommand}" Margin="0,0,10,0" />
                     <Button Style="{StaticResource GhostButton}" Content="{Binding Loc[Accounts_AddAdjustment]}" Command="{Binding AddAdjustmentCommand}" Margin="0,0,10,0" />
                                 <Button Style="{StaticResource PrimaryButton}" Content="{Binding Loc[Payments_Add]}" Command="{Binding AddPaymentCommand}" />
                             </StackPanel>

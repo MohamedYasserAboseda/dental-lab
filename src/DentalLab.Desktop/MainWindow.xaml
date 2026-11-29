@@ -4,7 +4,7 @@
         xmlns:svc="clr-namespace:DentalLab.Desktop.Services"
         xmlns:vm="clr-namespace:DentalLab.Desktop.ViewModels"
         xmlns:views="clr-namespace:DentalLab.Desktop.Views"
-        Title="Dental Lab Management System" Width="1360" Height="820" MinWidth="1100" MinHeight="680"
+        Title="{Binding WindowTitle}" Width="1360" Height="820" MinWidth="1100" MinHeight="680"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BgBrush}"
         FlowDirection="{Binding FlowDirection, Source={x:Static svc:LocalizationService.Instance}}">
@@ -17,6 +17,10 @@
         <DataTemplate DataType="{x:Type vm:InvoicesViewModel}"><views:InvoicesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:PaymentsViewModel}"><views:PaymentsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:DoctorAccountsViewModel}"><views:DoctorAccountsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InventoryViewModel}"><views:InventoryView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SuppliersViewModel}"><views:SuppliersView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpensesViewModel}"><views:ExpensesView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}"><views:ReportsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:DoctorsViewModel}">
             <views:DoctorsView />
@@ -42,19 +46,19 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Orientation="Horizontal" Height="72" Margin="12,0,12,8">
-                    <Viewbox Width="48" Height="30" Margin="0">
-                        <Path Data="{StaticResource ToothGeometry}" Stroke="{StaticResource GoldBrush}" Fill="#22C6A15B"
-                              StrokeThickness="4" StrokeLineJoin="Round" Width="100" Height="100" Stretch="Uniform" />
-                    </Viewbox>
-                    <TextBlock Text="{Binding Loc[App_ShortName]}" Foreground="White" FontSize="18" FontWeight="SemiBold"
+                    <Image Width="40" Height="40" Margin="4,0" VerticalAlignment="Center"
+                           Source="{Binding SidebarLogoSource}" Stretch="Uniform" />
+                    <TextBlock Text="{Binding LabDisplayName}" Foreground="White" FontSize="18" FontWeight="SemiBold"
                                VerticalAlignment="Center" Margin="2,0,0,0" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
 
                 <ListBox Grid.Row="1" Style="{StaticResource NavListBox}" ItemContainerStyle="{StaticResource NavItem}"
                          ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNavItem, Mode=TwoWay}" />
 
-                <TextBlock Grid.Row="2" Text="{Binding VersionText}" Foreground="#80E8ECF3" FontSize="11"
-                           Margin="24,10,24,16" />
+                <StackPanel Grid.Row="2" Margin="24,10,24,16">
+                    <TextBlock Text="Created by Mohamed Yasser" FlowDirection="LeftToRight" Foreground="#80E8ECF3" FontSize="11" />
+                    <TextBlock Text="{Binding VersionText}" Foreground="#80E8ECF3" FontSize="11" Margin="0,4,0,0" />
+                </StackPanel>
             </Grid>
         </Border>
 
@@ -129,5 +133,36 @@
             <!-- Page host -->
             <ContentControl x:Name="PageHost" Grid.Row="1" Margin="28" Content="{Binding CurrentPage}" />
         </Grid>
+
+        <!-- Toast notifications: transient popups, bottom-centre, above every page. -->
+        <ItemsControl Grid.ColumnSpan="2" ItemsSource="{Binding Toasts.Toasts}" VerticalAlignment="Bottom"
+                      HorizontalAlignment="Center" Margin="0,0,0,20" Panel.ZIndex="99" IsHitTestVisible="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border CornerRadius="12" Padding="14,10" Margin="0,6,0,0" MinWidth="220" MaxWidth="480">
+                        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.35" Color="Black" /></Border.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="15"
+                                       Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding Message}" Foreground="White" FontSize="13"
+                                       VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{StaticResource NavyBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSuccess}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource SuccessBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsError}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource DangerBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Grid>
 </Window>

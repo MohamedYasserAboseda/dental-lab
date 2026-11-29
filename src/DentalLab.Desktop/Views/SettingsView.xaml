@@ -11,6 +11,30 @@
                 </StackPanel>
             </Border>
 
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Settings_Numbering]}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Settings_CasePrefix]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding CasePrefix, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" MaxLength="8" /></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Settings_InvoicePrefix]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding InvoicePrefix, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" MaxLength="8" /></StackPanel>
+                        <StackPanel Grid.Column="4"><TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Settings_ReceiptPrefix]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding ReceiptPrefix, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" MaxLength="8" /></StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding Loc[Settings_NumberingHint]}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Settings_DateFormat]}" />
+                    <ComboBox Style="{StaticResource PremiumComboBox}" MaxWidth="260" HorizontalAlignment="Left" ItemsSource="{Binding DateFormatOptions}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding DateFormatId, Mode=TwoWay}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{Binding Loc[Common_Save]}" Command="{Binding SaveNumberingCommand}" />
+                        <TextBlock Text="{Binding NumberingStatus}" VerticalAlignment="Center" Margin="14,0,0,0" FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}"
+                                   Visibility="{Binding HasNumberingStatus, Converter={StaticResource BoolToVis}}">
+                            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                                <DataTrigger Binding="{Binding NumberingStatusIsError}" Value="True"><Setter Property="Foreground" Value="{StaticResource DangerBrush}" /></DataTrigger>
+                            </Style.Triggers></Style></TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
             <Border Style="{StaticResource Card}" Margin="0,0,0,16" DataContext="{Binding Lab}">
                 <StackPanel>
                     <TextBlock Text="{Binding Loc[Lab_Title]}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
@@ -18,6 +42,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="28" /><ColumnDefinition Width="300" /></Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Lab_Name]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"  />
+                            <TextBlock Text="Created by Mohamed Yasser" FlowDirection="LeftToRight" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="2,2,0,0" />
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Field_Address]}" /><TextBox Style="{StaticResource FieldTextBox}" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"  />
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
@@ -42,6 +67,7 @@
                                 <Button Style="{StaticResource GhostButton}" Height="36" Content="{Binding Loc[Lab_ChooseLogo]}" Command="{Binding ChooseLogoCommand}" Margin="0,0,8,0" />
                                 <Button Style="{StaticResource GhostButton}" Height="36" Content="{Binding Loc[Lab_ClearLogo]}" Command="{Binding ClearLogoCommand}" Visibility="{Binding HasLogo, Converter={StaticResource BoolToVis}}" />
                             </StackPanel>
+                            <TextBlock Text="{Binding Loc[Lab_LogoHint]}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="2,6,0,0" />
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Lab_DefaultFormat]}" />
                             <ComboBox Style="{StaticResource PremiumComboBox}" ItemsSource="{Binding FormatOptions}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding FormatId, Mode=TwoWay}" />
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Lab_DocLanguage]}" />
@@ -92,6 +118,17 @@
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Reset_SectionTitle]}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource DangerBrush}" />
+                    <TextBlock Text="{Binding Loc[Reset_SectionHint]}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,12" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource DangerButton}" Content="{Binding Loc[Reset_Button]}" Command="{Binding ClearTestDataCommand}" />
+                        <TextBlock Text="{Binding Loc[Reset_InProgress]}" VerticalAlignment="Center" Margin="14,0,0,0" Foreground="{DynamicResource TextMutedBrush}"
+                                   Visibility="{Binding IsClearing, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>

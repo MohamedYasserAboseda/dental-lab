@@ -5,3 +5,6 @@ obj/
 *.db
 *.db-shm
 *.db-wal
+installer/publish/
+installer/*.exe
+dental-lab-step*.patch

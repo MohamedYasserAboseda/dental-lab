@@ -18,4 +18,8 @@ public static class SettingKeys
     public const string AutoBackupIntervalHours = "Backup.IntervalHours";
     public const string BackupRetentionCount = "Backup.RetentionCount";
     public const string BackupCompress = "Backup.Compress";
+    public const string DateFormat = "App.DateFormat";
+    public const string CasePrefix = "Numbering.CasePrefix";
+    public const string InvoicePrefix = "Numbering.InvoicePrefix";
+    public const string ReceiptPrefix = "Numbering.ReceiptPrefix";
 }

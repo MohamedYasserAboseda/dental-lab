@@ -6,7 +6,12 @@
     <RootNamespace>DentalLab.Desktop</RootNamespace>
     <AssemblyName>DentalLab</AssemblyName>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Assets\tooth.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\sidebar-logo.png" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DentalLab.Application\DentalLab.Application.csproj" />
     <ProjectReference Include="..\DentalLab.Infrastructure\DentalLab.Infrastructure.csproj" />

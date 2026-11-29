@@ -18,7 +18,7 @@ public sealed class AttachmentRow(AttachmentItem item)
     public int Id => item.Id;
     public string FileName => item.FileName;
     public string KindText => LocalizationService.Instance["Attach_Kind_" + item.Kind];
-    public string DateText => DateTime.SpecifyKind(item.AddedUtc, DateTimeKind.Utc).ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+    public string DateText => UiDateFormats.FmtDateTime(DateTime.SpecifyKind(item.AddedUtc, DateTimeKind.Utc).ToLocalTime());
     public string SizeText => item.SizeBytes switch
     {
         >= 1_048_576 => (item.SizeBytes / 1_048_576d).ToString("0.0", CultureInfo.InvariantCulture) + " MB",
@@ -31,22 +31,23 @@ public sealed partial class AttachmentsViewModel : ObservableObject
 {
     private readonly IAttachmentService _service;
     private readonly FileDialogService _files;
+    private readonly IDialogService _dialogs;
+    private readonly ToastService _toasts;
     private readonly ILogger _log;
     private int _caseId;
-    private AttachmentRow? _pending;
 
     public LocalizationService Loc => LocalizationService.Instance;
     public ObservableCollection<AttachmentRow> Items { get; } = [];
 
-    [ObservableProperty] private bool _isConfirmOpen;
     [ObservableProperty] private string _statusText = string.Empty;
     [ObservableProperty] private bool _statusIsError;
 
     public bool HasNoItems => Items.Count == 0;
     public bool HasStatus => !string.IsNullOrEmpty(StatusText);
 
-    public AttachmentsViewModel(IAttachmentService service, FileDialogService files, ILogger log)
-    { _service = service; _files = files; _log = log; }
+    public AttachmentsViewModel(IAttachmentService service, FileDialogService files, IDialogService dialogs,
+        ToastService toasts, ILogger log)
+    { _service = service; _files = files; _dialogs = dialogs; _toasts = toasts; _log = log; }
 
     partial void OnStatusTextChanged(string value) => OnPropertyChanged(nameof(HasStatus));
 
@@ -112,30 +113,21 @@ public sealed partial class AttachmentsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void StartRemove(AttachmentRow? row)
+    private async Task RemoveAsync(AttachmentRow? row)
     {
         if (row is null) return;
-        _pending = row;
-        IsConfirmOpen = true;
-    }
-
-    [RelayCommand] private void CancelRemove() => IsConfirmOpen = false;
-
-    [RelayCommand]
-    private async Task ConfirmRemoveAsync()
-    {
-        if (_pending is null) return;
+        if (!_dialogs.Confirm(Loc["Attach_Remove"], Loc["Attach_RemoveConfirm"], danger: true)) return;
         try
         {
-            await _service.RemoveAsync(_pending.Id);
-            IsConfirmOpen = false;
+            await _service.RemoveAsync(row.Id);
             StatusText = string.Empty;
             await LoadAsync(_caseId);
+            _toasts.Success(Loc["Toast_AttachmentRemoved"]);
         }
         catch (Exception ex)
         {
             _log.LogError(ex, "Removing an attachment failed");
-            IsConfirmOpen = false; StatusText = Loc["Error_Generic"]; StatusIsError = true;
+            StatusText = Loc["Error_Generic"]; StatusIsError = true;
         }
     }
 }

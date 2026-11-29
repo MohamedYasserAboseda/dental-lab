@@ -95,7 +95,7 @@ public sealed class AttachmentAndWorkflowServiceTests : IDisposable
         Directory.CreateDirectory(_dir);
         _conn.Open();
         _factory = new Factory(new DbContextOptionsBuilder<DentalLabDbContext>().UseSqlite(_conn).Options);
-        using (var db = _factory.CreateDbContext()) { db.Database.EnsureCreated(); CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult(); }
+        using (var db = _factory.CreateDbContext()) { db.Database.EnsureCreated(); CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult(); db.RestorationTypes.Add(RestorationType.Create("Zirconia", "زيركون", 0m, true, 0)); db.SaveChanges(); }
         _doctors = new DoctorService(_factory, new DoctorInputValidator());
         _patients = new PatientService(_factory, new PatientInputValidator());
         _catalog = new CatalogService(_factory, new CatalogItemInputValidator());

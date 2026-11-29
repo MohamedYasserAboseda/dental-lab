@@ -136,7 +136,7 @@ public sealed class PdfDocumentServiceTests : IDisposable
     {
         _conn.Open();
         var factory = new Factory(new DbContextOptionsBuilder<DentalLabDbContext>().UseSqlite(_conn).Options);
-        using (var db = factory.CreateDbContext()) { db.Database.EnsureCreated(); CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult(); }
+        using (var db = factory.CreateDbContext()) { db.Database.EnsureCreated(); CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult(); db.RestorationTypes.Add(RestorationType.Create("Zirconia", "زيركون", 0m, true, 0)); db.SaveChanges(); }
         _doctors = new DoctorService(factory, new DoctorInputValidator());
         _patients = new PatientService(factory, new PatientInputValidator());
         _catalog = new CatalogService(factory, new CatalogItemInputValidator());

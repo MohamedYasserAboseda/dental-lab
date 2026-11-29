@@ -16,3 +16,14 @@ public sealed record DocumentRequest(PrintFormat Format, AppLanguage Language);
 
 /// <summary>A finished document: the PDF itself and one PNG per page for the on-screen preview / printing.</summary>
 public sealed record PrintableDocument(string FileName, byte[] Pdf, IReadOnlyList<byte[]> Pages);
+
+/// <summary>Chooses the lab name shown in the sidebar and window title.</summary>
+public static class LabBranding
+{
+    public static string Resolve(string? savedName, string fallback)
+        => string.IsNullOrWhiteSpace(savedName) ? fallback : savedName.Trim();
+
+    /// <summary>The lab's own logo when one is saved, otherwise the app's built-in sidebar logo.</summary>
+    public static string ResolveLogoPath(string? savedLogoPath, string fallbackResourceUri)
+        => string.IsNullOrWhiteSpace(savedLogoPath) ? fallbackResourceUri : savedLogoPath.Trim();
+}

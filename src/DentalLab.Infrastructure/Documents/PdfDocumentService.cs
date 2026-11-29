@@ -1,5 +1,6 @@
 using DentalLab.Application.Abstractions;
 using DentalLab.Application.Documents;
+using DentalLab.Application.Reports;
 using DentalLab.Shared;
 using Microsoft.Extensions.Logging;
 using QuestPDF.Fluent;
@@ -14,7 +15,7 @@ public sealed record DocumentFolders(string Invoices, string Receipts)
 
 public sealed class PdfDocumentService(
     IBillingService billing, IDoctorService doctors, ICaseService cases, ILabSettingsService labs,
-    DocumentFolders folders, ILogger<PdfDocumentService>? log = null) : IDocumentService
+    DocumentFolders folders, IReportService? reports = null, ILogger<PdfDocumentService>? log = null) : IDocumentService
 {
     static PdfDocumentService() => QuestPDF.Settings.License = LicenseType.Community; // free for businesses under the QuestPDF revenue limit
 
@@ -61,6 +62,18 @@ public sealed class PdfDocumentService(
         var cs = await cases.GetAsync(caseId, ct) ?? throw new InvalidOperationException($"Case {caseId} not found.");
         var doc = WorkOrderPdf.Build(cs, await ContextAsync(request, ct));
         return await RenderAsync(doc, $"workorder-{cs.CaseNumber}.pdf", null, ct);
+    }
+
+    public async Task<PrintableDocument> CreateReportAsync(ReportQuery query, DocumentRequest request, CancellationToken ct = default)
+    {
+        if (reports is null) throw new InvalidOperationException("The report service is not available.");
+        var data = await reports.GetAsync(query, ct);
+        var doctorLabel = "";
+        if (query.DoctorId is int doctorId)
+            doctorLabel = (await doctors.GetAsync(doctorId, ct))?.FullName ?? "";
+        var doc = ReportPdf.Build(data, doctorLabel, await ContextAsync(request, ct));
+        var name = $"report-{query.FromLocal:yyyyMMdd}-{query.ToExclusiveLocal.AddDays(-1):yyyyMMdd}.pdf";
+        return await RenderAsync(doc, name, null, ct);
     }
 
     private async Task<DocContext> ContextAsync(DocumentRequest r, CancellationToken ct)

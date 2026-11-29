@@ -35,6 +35,8 @@ public sealed class CaseServiceTests : IDisposable
         {
             db.Database.EnsureCreated();
             CatalogSeeder.SeedAsync(db).GetAwaiter().GetResult();
+            db.RestorationTypes.Add(RestorationType.Create("Zirconia", "زيركون", 0m, true, 0));
+            db.SaveChanges();
         }
         _doctors = new DoctorService(_factory, new DoctorInputValidator());
         _patients = new PatientService(_factory, new PatientInputValidator());
@@ -56,10 +58,11 @@ public sealed class CaseServiceTests : IDisposable
         => new(d, p, t, null, "A2", qty, price, discount, DateTime.Today.AddDays(5), null, teeth ?? [11]);
 
     [Fact]
-    public async Task Seed_CreatesInitialRestorationTypesAndMaterials()
+    public async Task Seed_CreatesDefaultMaterialsOnly()
     {
-        Assert.Equal(11, (await _catalog.GetRestorationTypesAsync(false)).Count);
-        Assert.Equal(6, (await _catalog.GetMaterialsAsync(false)).Count);
+        // Only the inventory catalog ships pre-filled; restoration types are added by each lab (one added in the ctor here).
+        Assert.Single(await _catalog.GetRestorationTypesAsync(false));
+        Assert.Equal(28, (await _catalog.GetMaterialsAsync(false)).Count);
     }
 
     [Fact]

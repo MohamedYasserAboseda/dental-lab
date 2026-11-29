@@ -5,6 +5,7 @@ using DentalLab.Application.Abstractions;
 using DentalLab.Application.Doctors;
 using DentalLab.Desktop.Services;
 using DentalLab.Shared;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace DentalLab.Desktop.ViewModels;
@@ -17,6 +18,7 @@ public sealed partial class DoctorsViewModel : ObservableObject
     private readonly ICaseService _cases;
     private readonly IBillingService _billing;
     private readonly IDialogService _dialogs;
+    private readonly ToastService _toasts = null!;
     private readonly ILogger _log;
     private CancellationTokenSource? _debounce;
     private int _loadVersion;
@@ -46,9 +48,9 @@ public sealed partial class DoctorsViewModel : ObservableObject
     private bool HasActiveFilter => !string.IsNullOrWhiteSpace(SearchText) || StatusFilter != DoctorStatusFilter.All;
 
     public DoctorsViewModel(IDoctorService service, ICatalogService catalog, ICaseService cases, IBillingService billing,
-        IDialogService dialogs, ILoggerFactory loggers)
+        IDialogService dialogs, ToastService toasts, ILoggerFactory loggers)
     {
-        _cases = cases; _billing = billing;
+        _cases = cases; _billing = billing; _toasts = toasts;
         _service = service; _catalog = catalog; _dialogs = dialogs; _log = loggers.CreateLogger<DoctorsViewModel>();
         Loc.PropertyChanged += (_, _) =>
         {
@@ -114,7 +116,7 @@ public sealed partial class DoctorsViewModel : ObservableObject
     private async Task AddAsync()
     {
         var editor = new DoctorEditorViewModel(_service, _log);
-        if (_dialogs.ShowDoctorEditor(editor) == true) { Page = 1; await LoadAsync(); }
+        if (_dialogs.ShowDoctorEditor(editor) == true) { Page = 1; await LoadAsync(); _toasts.Success(Loc["Toast_DoctorSaved"]); }
     }
 
     [RelayCommand]
@@ -126,9 +128,28 @@ public sealed partial class DoctorsViewModel : ObservableObject
             var details = await _service.GetAsync(item.Id);
             if (details is null) return;
             if (_dialogs.ShowDoctorEditor(new DoctorEditorViewModel(_service, _log, details)) == true)
-                await LoadAsync();
+            { await LoadAsync(); _toasts.Success(Loc["Toast_DoctorSaved"]); }
         }
         catch (Exception ex) { _log.LogError(ex, "Opening editor failed"); }
+    }
+
+    [RelayCommand]
+    private async Task DeleteAsync(DoctorListItem? item)
+    {
+        if (item is null) return;
+        if (!_dialogs.Confirm(Loc["Doctor_DeleteTitle"], string.Format(Loc["Doctor_DeleteHint"], item.FullName),
+                Loc["Common_Delete"], danger: true)) return;
+        try
+        {
+            await _service.DeleteAsync(item.Id);
+            await LoadAsync();
+            _toasts.Success(Loc["Toast_DoctorDeleted"]);
+        }
+        catch (ValidationException ex)
+        {
+            _dialogs.Confirm(Loc["Doctor_DeleteTitle"], DialogViewModelBase.ErrorsToText(ex), Loc["Common_Close"]);
+        }
+        catch (Exception ex) { _log.LogError(ex, "Deleting doctor failed"); _toasts.Error(Loc["Error_Generic"]); }
     }
 
     [RelayCommand]

@@ -81,7 +81,7 @@
                                                                     <Button Style="{StaticResource PrimaryButton}" Height="32" FontSize="12" Padding="10,0" Content="{Binding NextText}"
                                                                             Visibility="{Binding HasNext, Converter={StaticResource BoolToVis}}"
                                                                             Command="{Binding DataContext.AdvanceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                                    <Button Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE749;" Width="32" Height="32" FontSize="14" Margin="6,0,0,0"
+                                                                    <Button Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE749;" Width="32" Height="32" FontSize="14" Margin="6,0,0,0" ToolTip="{Binding DataContext.Loc[Doc_Print], RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                                             Command="{Binding DataContext.PrintWorkOrderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                                                                 </Grid>
                                                             </StackPanel>

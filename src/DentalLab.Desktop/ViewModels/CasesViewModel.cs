@@ -25,7 +25,7 @@ public sealed class CaseRow(CaseListItem item, string restorationText)
     public string PatientName => item.PatientName;
     public string RestorationText => restorationText;
     public string TeethText => item.Teeth.Count == 0 ? "—" : string.Join(", ", item.Teeth);
-    public string ExpectedText => item.ExpectedDeliveryDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    public string ExpectedText => UiDateFormats.Fmt(item.ExpectedDeliveryDate);
     public string TotalText => item.Total.ToString("N2", CultureInfo.InvariantCulture);
     public CaseStatus Status => item.Status;
     public bool IsOverdue => item.IsOverdue;
@@ -36,6 +36,7 @@ public sealed partial class CasesViewModel : ObservableObject
 {
     private const int PageSize = 12;
     private readonly ICaseService _cases;
+    private readonly ToastService _toasts = null!;
     private readonly IDoctorService _doctors;
     private readonly IPatientService _patients;
     private readonly ICatalogService _catalog;
@@ -76,9 +77,9 @@ public sealed partial class CasesViewModel : ObservableObject
 
     public CasesViewModel(ICaseService cases, IDoctorService doctors, IPatientService patients,
         ICatalogService catalog, IBillingService billing, IAttachmentService attachments, FileDialogService files,
-        IDialogService dialogs, ILoggerFactory loggers)
+        IDialogService dialogs, ToastService toasts, ILoggerFactory loggers)
     {
-        _attachments = attachments; _files = files;
+        _attachments = attachments; _files = files; _toasts = toasts;
         _cases = cases; _doctors = doctors; _patients = patients; _catalog = catalog; _billing = billing; _dialogs = dialogs;
         _log = loggers.CreateLogger<CasesViewModel>();
         BuildOptions();
@@ -201,7 +202,7 @@ public sealed partial class CasesViewModel : ObservableObject
     [RelayCommand]
     private async Task AddAsync()
     {
-        if (await ShowEditorAsync(null)) { Page = 1; await LoadAsync(); }
+        if (await ShowEditorAsync(null)) { Page = 1; await LoadAsync(); _toasts.Success(Loc["Toast_CaseSaved"]); }
     }
 
     [RelayCommand]
@@ -212,7 +213,7 @@ public sealed partial class CasesViewModel : ObservableObject
         {
             var details = await _cases.GetAsync(row.Id);
             if (details is null || !details.IsEditable || details.IsInvoiced) return;
-            if (await ShowEditorAsync(details)) await LoadAsync();
+            if (await ShowEditorAsync(details)) { await LoadAsync(); _toasts.Success(Loc["Toast_CaseSaved"]); }
         }
         catch (Exception ex) { _log.LogError(ex, "Opening case editor failed"); }
     }
@@ -222,7 +223,7 @@ public sealed partial class CasesViewModel : ObservableObject
     {
         if (row is null) return;
         var vm = new CaseDetailsViewModel(_cases, _log, CloseDetails, ShowEditorAsync, ShowInvoiceEditorAsync,
-            id => _dialogs.ShowPrintPreview(PrintKind.WorkOrder, id), new AttachmentsViewModel(_attachments, _files, _log));
+            id => _dialogs.ShowPrintPreview(PrintKind.WorkOrder, id), new AttachmentsViewModel(_attachments, _files, _dialogs, _toasts, _log));
         await vm.LoadAsync(row.Id);
         Details = vm;
     }

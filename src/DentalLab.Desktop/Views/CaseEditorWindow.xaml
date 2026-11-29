@@ -24,7 +24,7 @@
                     <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Loc[Field_ExpectedDate]}" />
                     <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                        <TextBox Style="{StaticResource FieldTextBox}" Text="{Binding ExpectedDateText, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                        <DatePicker Style="{StaticResource FieldDatePicker}" SelectedDate="{Binding ExpectedDate, Mode=TwoWay}" FlowDirection="LeftToRight" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0">
                             <Button Style="{StaticResource GhostButton}" Height="42" MinWidth="44" Padding="8,0" Content="+3" Command="{Binding AddDaysCommand}" CommandParameter="3" Margin="0,0,4,0" />
                             <Button Style="{StaticResource GhostButton}" Height="42" MinWidth="44" Padding="8,0" Content="+7" Command="{Binding AddDaysCommand}" CommandParameter="7" Margin="0,0,4,0" />

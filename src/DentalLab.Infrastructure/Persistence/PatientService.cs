@@ -89,6 +89,18 @@ public sealed class PatientService(
             .OrderBy(p => p.FullName).Take(1000).Select(p => new LookupItem(p.Id, p.FullName)).ToListAsync(ct);
     }
 
+    public async Task DeleteAsync(int id, CancellationToken ct = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(ct);
+        var patient = await db.Patients.FirstOrDefaultAsync(p => p.Id == id, ct)
+            ?? throw new InvalidOperationException($"Patient {id} not found.");
+        if (await db.Cases.AnyAsync(c => c.PatientId == id, ct)) throw Fail("Id", "PatientHasHistory");
+
+        db.Patients.Remove(patient);
+        db.AuditLogs.Add(AuditLog.Create("PatientDeleted", nameof(Patient), id.ToString(), $"Name={patient.FullName}"));
+        await db.SaveChangesAsync(ct);
+    }
+
     private static ValidationException Fail(string property, string code)
         => new([new ValidationFailure(property, code) { ErrorCode = code }]);
 }

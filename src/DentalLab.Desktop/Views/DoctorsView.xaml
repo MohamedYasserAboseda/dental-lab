@@ -136,15 +136,18 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Width="96">
+                                <DataGridTemplateColumn Width="130">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14"
+                                                <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_View], RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                         Command="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                         CommandParameter="{Binding}" />
-                                                <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Width="34" Height="34" FontSize="14"
+                                                <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_Edit], RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                         Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_Delete], RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                        Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                         CommandParameter="{Binding}" />
                                             </StackPanel>
                                         </DataTemplate>

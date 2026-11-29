@@ -86,6 +86,7 @@ public partial class App : System.Windows.Application
         var reduced = await settings.GetAsync(SettingKeys.ReducedMotion);
 
         MotionService.ReducedMotion = bool.TryParse(reduced, out var r) && r;
+        UiDateFormats.Apply(await settings.GetAsync(SettingKeys.DateFormat));
         theme.Apply(Enum.TryParse<AppTheme>(themeValue, out var t) ? t : AppTheme.Light);
         loc.SetLanguage(Enum.TryParse<AppLanguage>(langValue, out var l) ? l : AppLanguage.Arabic); // Arabic default
     }
@@ -97,6 +98,7 @@ public partial class App : System.Windows.Application
         sc.AddInfrastructure();
         sc.AddSingleton(LocalizationService.Instance);
         sc.AddSingleton<ThemeService>();
+        sc.AddSingleton<ToastService>();
         sc.AddSingleton<FileDialogService>();
         sc.AddSingleton<IDialogService, DialogService>();
         sc.AddTransient<DoctorsViewModel>();
@@ -109,6 +111,10 @@ public partial class App : System.Windows.Application
         sc.AddTransient<InvoicesViewModel>();
         sc.AddTransient<PaymentsViewModel>();
         sc.AddTransient<DoctorAccountsViewModel>();
+        sc.AddTransient<InventoryViewModel>();
+        sc.AddTransient<SuppliersViewModel>();
+        sc.AddTransient<ExpensesViewModel>();
+        sc.AddTransient<ReportsViewModel>();
         sc.AddTransient<SettingsViewModel>();
         sc.AddSingleton<MainViewModel>();
         sc.AddSingleton<MainWindow>();

@@ -72,6 +72,7 @@ internal static class PdfCommon
             col.Item().PaddingTop(3).Row(r =>
             {
                 r.RelativeItem().Text($"{c.T["Doc_PrintedOn"]}: {c.DateTimeText(DateTime.Now)}").FontSize(c.BaseSize - 2).FontColor(Muted);
+                r.AutoItem().PaddingHorizontal(10).Text("Created by Mohamed Yasser").FontSize(c.BaseSize - 2).FontColor(Muted);
                 if (!c.Compact)
                     r.AutoItem().Text(t =>
                     {

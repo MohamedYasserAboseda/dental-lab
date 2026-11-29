@@ -5,6 +5,7 @@ public static class DocumentNumber
 {
     public const string Invoice = "INV";
     public const string Receipt = "RC";
+    public const string Expense = "EXP";
 
     public static string Prefix(string code, int year) => $"{code}-{year}-";
     public static string Format(string code, int year, int sequence) => $"{Prefix(code, year)}{sequence:000000}";

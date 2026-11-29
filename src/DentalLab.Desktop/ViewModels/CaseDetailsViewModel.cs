@@ -50,9 +50,9 @@ public sealed partial class CaseDetailsViewModel : ObservableObject
     public string MaterialText => Details?.MaterialName is null ? "—" : Display(Details.MaterialName, Details.MaterialNameAr);
     public string ShadeText => string.IsNullOrWhiteSpace(Details?.Shade) ? "—" : Details!.Shade!;
     public string NotesText => string.IsNullOrWhiteSpace(Details?.Notes) ? "—" : Details!.Notes!;
-    public string ReceivedText => Local(Details?.ReceivedUtc, "yyyy-MM-dd HH:mm");
-    public string ExpectedText => Details?.ExpectedDeliveryDate.ToString("yyyy-MM-dd", Inv) ?? "";
-    public string DeliveredText => Details?.ActualDeliveryUtc is { } d ? Local(d, "yyyy-MM-dd HH:mm") : "—";
+    public string ReceivedText => Details?.ReceivedUtc is { } r ? UiDateFormats.FmtDateTime(DateTime.SpecifyKind(r, DateTimeKind.Utc).ToLocalTime()) : "";
+    public string ExpectedText => Details is null ? "" : UiDateFormats.Fmt(Details.ExpectedDeliveryDate);
+    public string DeliveredText => Details?.ActualDeliveryUtc is { } d ? UiDateFormats.FmtDateTime(DateTime.SpecifyKind(d, DateTimeKind.Utc).ToLocalTime()) : "—";
     public string TeethText => Teeth.Count == 0 ? "—" : string.Join(", ", Teeth);
     public string SubtotalText => Details is null ? "" : (Details.Quantity * Details.UnitPrice).ToString("N2", Inv);
     public string UnitPriceText => Details?.UnitPrice.ToString("N2", Inv) ?? "";
@@ -69,9 +69,6 @@ public sealed partial class CaseDetailsViewModel : ObservableObject
     }
 
     private string Display(string name, string? nameAr) => Loc.Language == AppLanguage.Arabic && !string.IsNullOrWhiteSpace(nameAr) ? nameAr! : name;
-    private static string Local(DateTime? utc, string fmt)
-        => utc is null ? "" : DateTime.SpecifyKind(utc.Value, DateTimeKind.Utc).ToLocalTime().ToString(fmt, Inv);
-
     public async Task LoadAsync(int id)
     {
         try
@@ -101,7 +98,7 @@ public sealed partial class CaseDetailsViewModel : ObservableObject
 
             History.Clear();
             foreach (var h in Details.History)
-                History.Add(new HistoryLine(h.From, h.To, Local(h.ChangedUtc, "yyyy-MM-dd HH:mm"), h.Note ?? ""));
+                History.Add(new HistoryLine(h.From, h.To, UiDateFormats.FmtDateTime(DateTime.SpecifyKind(h.ChangedUtc, DateTimeKind.Utc).ToLocalTime()), h.Note ?? ""));
         }
         catch (Exception ex) { _log.LogError(ex, "Loading case {Id} failed", id); }
 

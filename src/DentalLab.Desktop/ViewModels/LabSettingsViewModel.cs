@@ -15,6 +15,7 @@ public sealed partial class LabSettingsViewModel : ObservableObject
 {
     private readonly ILabSettingsService _labs;
     private readonly FileDialogService _files;
+    private readonly ToastService _toasts;
     private readonly ILogger _log;
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -36,9 +37,9 @@ public sealed partial class LabSettingsViewModel : ObservableObject
     public bool HasLogo => !string.IsNullOrEmpty(LogoPath);
     public bool HasStatus => !string.IsNullOrEmpty(StatusText);
 
-    public LabSettingsViewModel(ILabSettingsService labs, FileDialogService files, ILogger log)
+    public LabSettingsViewModel(ILabSettingsService labs, FileDialogService files, ToastService toasts, ILogger log)
     {
-        _labs = labs; _files = files; _log = log;
+        _labs = labs; _files = files; _toasts = toasts; _log = log;
         foreach (var f in Enum.GetValues<PrintFormat>()) FormatOptions.Add(new OptionItem((int)f, Loc["Format_" + f]));
         LanguageOptions.Add(new OptionItem((int)DocLanguageMode.FollowApp, Loc["DocLang_Follow"]));
         LanguageOptions.Add(new OptionItem((int)DocLanguageMode.Arabic, Loc["DocLang_Arabic"]));
@@ -82,7 +83,7 @@ public sealed partial class LabSettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveAsync()
     {
-        try { await _labs.SaveAsync(Snapshot()); StatusText = Loc["Lab_Saved"]; StatusIsError = false; }
+        try { await _labs.SaveAsync(Snapshot()); StatusText = Loc["Lab_Saved"]; StatusIsError = false; _toasts.Success(Loc["Toast_SettingsSaved"]); }
         catch (Exception ex) { _log.LogError(ex, "Saving the laboratory settings failed"); StatusText = Loc["Error_Generic"]; StatusIsError = true; }
     }
 

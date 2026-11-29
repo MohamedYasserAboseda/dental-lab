@@ -115,7 +115,7 @@ public sealed partial class WorkflowViewModel : ObservableObject
                 return new BoardCardVm(c.CaseId, c.CaseNumber, c.PatientName, c.DoctorName,
                     arabic && !string.IsNullOrWhiteSpace(c.RestorationNameAr) ? c.RestorationNameAr! : c.RestorationName,
                     c.Teeth.Count == 0 ? "—" : string.Join(", ", c.Teeth),
-                    c.ExpectedDeliveryDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), c.IsOverdue, next, nextText);
+                    UiDateFormats.Fmt(c.ExpectedDeliveryDate), c.IsOverdue, next, nextText);
             }));
             var accent = B(col.Status switch { CaseStatus.Ready => "SuccessBrush", CaseStatus.Received => "WarningBrush", _ => "GoldBrush" });
             Columns.Add(new BoardColumnVm(col.Status, Loc["Status_" + col.Status], col.TotalCount, accent, cards));

@@ -1,0 +1,167 @@
+<UserControl x:Class="DentalLab.Desktop.Views.ReportsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:DentalLab.Desktop.Views" xmlns:helpers="clr-namespace:DentalLab.Desktop.Helpers" xmlns:controls="clr-namespace:DentalLab.Desktop.Controls" xmlns:vm="clr-namespace:DentalLab.Desktop.ViewModels">
+    <UserControl.Resources>
+        <helpers:BindingProxy x:Key="Proxy" Data="{Binding}" />
+        <DataTemplate x:Key="BarRowTemplate">
+            <StackPanel Margin="0,0,0,12">
+                <Grid>
+                    <TextBlock Text="{Binding Label}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,40,0" />
+                    <TextBlock Text="{Binding ValueText}" HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                </Grid>
+                <ProgressBar Style="{StaticResource SlimProgressBar}" Margin="0,5,0,0" Value="{Binding Fraction, Mode=OneWay}" Foreground="{Binding Brush}" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Loc[Nav_Reports]}" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                <TextBlock Text="{Binding PeriodText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Style="{StaticResource GhostButton}" Command="{Binding ExportExcelCommand}" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE9F9;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding Loc[Rep_ExportExcel]}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource PrimaryButton}" Command="{Binding ExportPdfCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding Loc[Rep_ExportPdf]}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <ComboBox Style="{StaticResource PremiumComboBox}" Width="190" Margin="0,0,10,10" ItemsSource="{Binding PeriodOptions}"
+                      DisplayMemberPath="Text" SelectedItem="{Binding SelectedPeriod, Mode=TwoWay}" />
+            <DatePicker Style="{StaticResource FieldDatePicker}" Width="150" Margin="0,0,10,10" SelectedDate="{Binding FromDate, Mode=TwoWay}"
+                        Visibility="{Binding IsCustom, Converter={StaticResource BoolToVis}}" />
+            <DatePicker Style="{StaticResource FieldDatePicker}" Width="150" Margin="0,0,10,10" SelectedDate="{Binding ToDate, Mode=TwoWay}"
+                        Visibility="{Binding IsCustom, Converter={StaticResource BoolToVis}}" />
+            <ComboBox Style="{StaticResource PremiumComboBox}" Width="200" Margin="0,0,10,10" ItemsSource="{Binding DoctorOptions}"
+                      DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding SelectedDoctorId}" />
+            <Button Style="{StaticResource GhostButton}" Content="{Binding Loc[Dash_Refresh]}" Command="{Binding RefreshCommand}" Margin="0,0,0,10" />
+        </WrapPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding Cards}" Margin="0,0,-12,4">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,12,12" Padding="18,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Label}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding ValueText}" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" Foreground="{Binding Accent}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Hint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <Grid Grid.Column="1" Width="40" Height="40" VerticalAlignment="Top" Margin="8,0,0,0">
+                                        <Border CornerRadius="12" Background="{Binding Accent}" Opacity="0.16" />
+                                        <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{Binding Accent}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding Loc[Rep_DoubleCountNote]}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                           Margin="2,0,0,16" TextWrapping="Wrap" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.6*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Loc[Rep_Chart]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,6" />
+                            <controls:BarChartControl Height="250" Data="{Binding SeriesChart}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Loc[Rep_ExpensesByCategory]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10" />
+                            <ItemsControl ItemsSource="{Binding CategoryRows}" ItemTemplate="{StaticResource BarRowTemplate}" />
+                            <TextBlock Text="{Binding Loc[Rep_NoData]}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,0">
+                                <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers>
+                                    <DataTrigger Binding="{Binding CategoryRows.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                                </Style.Triggers></Style></TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Loc[Rep_Doctors]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8" />
+                        <DataGrid Style="{StaticResource PremiumDataGrid}" Height="240" ItemsSource="{Binding Doctors}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Name], Source={StaticResource Proxy}}" Binding="{Binding Name}" Width="2*" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Cases], Source={StaticResource Proxy}}" Binding="{Binding Cases}" Width="90" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Rep_Col_Billed], Source={StaticResource Proxy}}" Binding="{Binding Billed}" Width="130" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Rep_Col_Collected], Source={StaticResource Proxy}}" Binding="{Binding Collected}" Width="130" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Balance], Source={StaticResource Proxy}}" Binding="{Binding Balance}" Width="130" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="16,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[Rep_OpenInvoices]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding AgingText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <DataGrid Style="{StaticResource PremiumDataGrid}" Height="220" ItemsSource="{Binding OpenInvoices}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Invoice], Source={StaticResource Proxy}}" Binding="{Binding Number}" Width="140" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Doctor], Source={StaticResource Proxy}}" Binding="{Binding Doctor}" Width="1.6*" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Date], Source={StaticResource Proxy}}" Binding="{Binding Date}" Width="110" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Total], Source={StaticResource Proxy}}" Binding="{Binding Total}" Width="120" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Remaining], Source={StaticResource Proxy}}" Binding="{Binding Remaining}" Width="120" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Rep_Col_Age], Source={StaticResource Proxy}}" Binding="{Binding Age}" Width="100" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="16,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[Rep_Materials]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding InventoryText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <DataGrid Style="{StaticResource PremiumDataGrid}" Height="240" ItemsSource="{Binding Materials}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Item], Source={StaticResource Proxy}}" Binding="{Binding Name}" Width="2*" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_Unit], Source={StaticResource Proxy}}" Binding="{Binding Unit}" Width="80" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Rep_Col_IssuedQty], Source={StaticResource Proxy}}" Binding="{Binding Issued}" Width="100" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Rep_Col_IssuedCost], Source={StaticResource Proxy}}" Binding="{Binding Cost}" Width="110" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_OnHand], Source={StaticResource Proxy}}" Binding="{Binding OnHand}" Width="100" />
+                                <DataGridTextColumn Header="{Binding Data.Loc[Col_StockValue], Source={StaticResource Proxy}}" Binding="{Binding Value}" Width="110" />
+                                <DataGridTextColumn Header="" Binding="{Binding LowMark}" Width="40" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Loc[Rep_Statuses]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10" />
+                        <ItemsControl ItemsSource="{Binding StatusRows}" ItemTemplate="{StaticResource BarRowTemplate}" />
+                        <TextBlock Text="{Binding Loc[Rep_NoData]}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,0">
+                            <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusRows.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                            </Style.Triggers></Style></TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

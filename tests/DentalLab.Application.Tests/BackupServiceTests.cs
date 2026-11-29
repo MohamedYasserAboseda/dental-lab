@@ -1,3 +1,4 @@
+using System.Globalization;
 using DentalLab.Application;
 using DentalLab.Application.Abstractions;
 using DentalLab.Application.Backup;
@@ -183,6 +184,47 @@ public sealed class BackupServiceTests : IDisposable
         var left = await _svc.GetBackupsAsync();
         Assert.Equal(2, left.Count(b => b.Kind == BackupKind.Auto));
         Assert.Contains(left, b => b.FullPath == manual.FullPath);
+    }
+
+    [Fact]
+    public async Task CreateBackup_TwiceInARow_AlwaysProducesDistinctFiles()
+    {
+        var a = await _svc.CreateBackupAsync(BackupKind.Manual);
+        var b = await _svc.CreateBackupAsync(BackupKind.Manual);
+        Assert.NotEqual(a.FileName, b.FileName);
+        Assert.True(File.Exists(a.FullPath));
+        Assert.True(File.Exists(b.FullPath));
+    }
+
+    [Fact]
+    public void NewBackupPath_SkipsExistingNames_AndKeepsTheKindTokenLast()
+    {
+        Directory.CreateDirectory(_loc.BackupsDirectory);
+        var now = new DateTime(2026, 11, 29, 3, 0, 0);
+
+        var first = BackupService.NewBackupPath(_loc.BackupsDirectory, BackupKind.Manual, now);
+        Assert.EndsWith("-manual.zip", first);
+        File.WriteAllText(first, "x");
+
+        var second = BackupService.NewBackupPath(_loc.BackupsDirectory, BackupKind.Manual, now);
+        Assert.EndsWith("-2-manual.zip", second);
+        File.WriteAllText(second, "x");
+
+        // a leftover temp file forces a skip too
+        var third = BackupService.NewBackupPath(_loc.BackupsDirectory, BackupKind.Manual, now);
+        File.WriteAllText(third + ".tmp", "x");
+        var fourth = BackupService.NewBackupPath(_loc.BackupsDirectory, BackupKind.Manual, now);
+        Assert.EndsWith("-4-manual.zip", fourth);
+        Assert.Equal("manual", Path.GetFileNameWithoutExtension(fourth).Split('-').Last());
+    }
+
+    [Fact]
+    public async Task GetBackups_ParsesTheKindFromCounterSuffixedNames()
+    {
+        Directory.CreateDirectory(_loc.BackupsDirectory);
+        File.WriteAllText(Path.Combine(_loc.BackupsDirectory, "dentallab-backup-20261129-030000000-2-auto.zip"), "x");
+        var list = await _svc.GetBackupsAsync();
+        Assert.Contains(list, b => b.Kind == BackupKind.Auto && b.FileName.Contains("-2-"));
     }
 
     [Fact]

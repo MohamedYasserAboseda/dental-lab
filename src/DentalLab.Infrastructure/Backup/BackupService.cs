@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -44,8 +45,7 @@ public sealed class BackupService(BackupLocations loc, ISettingsService settings
         if (!File.Exists(loc.DatabaseFile)) throw new FileNotFoundException("The database does not exist yet.", loc.DatabaseFile);
         Directory.CreateDirectory(loc.BackupsDirectory);
 
-        var name = $"dentallab-backup-{DateTime.Now:yyyyMMdd-HHmmssfff}-{kind.ToString().ToLowerInvariant()}.zip";
-        var finalPath = Path.Combine(loc.BackupsDirectory, name);
+        var finalPath = NewBackupPath(loc.BackupsDirectory, kind, DateTime.Now);
         var tempZip = finalPath + ".tmp";
         var snapshot = Path.Combine(loc.BackupsDirectory, $"snapshot-{Guid.NewGuid():N}.db");
         var level = compress ? CompressionLevel.Optimal : CompressionLevel.NoCompression;
@@ -90,6 +90,18 @@ public sealed class BackupService(BackupLocations loc, ISettingsService settings
             TryDelete(snapshot);
             TryDelete(tempZip);
         }
+    }
+
+    // Two backups started inside the same clock tick would share a name. Keep the kind
+    // token last (ToInfo parses it from the end) and insert a counter before it instead.
+    internal static string NewBackupPath(string backupsDirectory, BackupKind kind, DateTime now)
+    {
+        var stamp = now.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture);
+        var token = kind.ToString().ToLowerInvariant();
+        var path = Path.Combine(backupsDirectory, $"dentallab-backup-{stamp}-{token}.zip");
+        for (var n = 2; File.Exists(path) || File.Exists(path + ".tmp"); n++)
+            path = Path.Combine(backupsDirectory, $"dentallab-backup-{stamp}-{n}-{token}.zip");
+        return path;
     }
 
     // ------------------------------------------------------------------ list / verify

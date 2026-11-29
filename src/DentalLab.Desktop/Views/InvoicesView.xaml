@@ -61,7 +61,7 @@
                                     </StackPanel>
                                 </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                 <DataGridTemplateColumn Width="60"><DataGridTemplateColumn.CellTemplate><DataTemplate>
-                                    <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14" Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                                    <Button Style="{StaticResource IconButton}" Content="&#xE7B3;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_View], RelativeSource={RelativeSource AncestorType=DataGrid}}" Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
                                 </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>

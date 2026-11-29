@@ -42,7 +42,7 @@ public sealed partial class CaseEditorViewModel : DialogViewModelBase
     [ObservableProperty] private string _quantityText = "1";
     [ObservableProperty] private string _unitPriceText = "0.00";
     [ObservableProperty] private string _discountText = "0";
-    [ObservableProperty] private string _expectedDateText = string.Empty;
+    [ObservableProperty] private DateTime? _expectedDate;
     [ObservableProperty] private string _notes = string.Empty;
     [ObservableProperty] private IReadOnlyList<int> _selectedTeeth = Array.Empty<int>();
     [ObservableProperty] private string _errorText = string.Empty;
@@ -89,11 +89,11 @@ public sealed partial class CaseEditorViewModel : DialogViewModelBase
                 SetQuantity(e.Quantity);
                 UnitPriceText = e.UnitPrice.ToString("0.00", Inv);
                 DiscountText = e.Discount.ToString("0.00", Inv);
-                ExpectedDateText = e.ExpectedDeliveryDate.ToString("yyyy-MM-dd", Inv);
+                ExpectedDate = e.ExpectedDeliveryDate;
                 Notes = e.Notes ?? "";
                 SelectedTeeth = e.Teeth.ToArray();
             }
-            else ExpectedDateText = DateTime.Today.AddDays(7).ToString("yyyy-MM-dd", Inv);
+            else ExpectedDate = DateTime.Today.AddDays(7);
         }
         catch (Exception ex) { _log.LogError(ex, "Loading case editor failed"); ErrorText = Loc["Error_Generic"]; }
         finally { _loading = false; }
@@ -165,7 +165,7 @@ public sealed partial class CaseEditorViewModel : DialogViewModelBase
     [RelayCommand]
     private void AddDays(string? days)
     {
-        if (int.TryParse(days, out var n)) ExpectedDateText = DateTime.Today.AddDays(n).ToString("yyyy-MM-dd", Inv);
+        if (int.TryParse(days, out var n)) ExpectedDate = DateTime.Today.AddDays(n);
     }
 
     [RelayCommand]
@@ -178,7 +178,7 @@ public sealed partial class CaseEditorViewModel : DialogViewModelBase
             !NumberParser.TryParseMoney(DiscountText, out var discount))
         { ErrorText = Loc["Val_NumberInvalid"]; return; }
 
-        if (!NumberParser.TryParseDate(ExpectedDateText, out var date)) { ErrorText = Loc["Val_DateInvalid"]; return; }
+        if (ExpectedDate is not { } date) { ErrorText = Loc["Val_DateInvalid"]; return; }
 
         var input = new CaseInput(SelectedDoctorId ?? 0, SelectedPatientId ?? 0, SelectedTypeId ?? 0,
             SelectedMaterialId > 0 ? SelectedMaterialId : null, Shade, qty, price, discount, date, Notes, SelectedTeeth);

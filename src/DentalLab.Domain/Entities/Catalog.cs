@@ -37,6 +37,18 @@ public class Material
     public bool IsActive { get; private set; } = true;
     public int SortOrder { get; private set; }
 
+    // Stock (see InventoryService). Quantities use 2 decimals, same as money.
+    public string? Unit { get; private set; }
+    public decimal QuantityOnHand { get; private set; }
+    public decimal ReorderLevel { get; private set; }
+    /// <summary>Moving average cost per unit, kept in step by Receive().</summary>
+    public decimal AverageCost { get; private set; }
+    public int? SupplierId { get; private set; }
+    public Supplier? Supplier { get; private set; }
+
+    public bool IsLowStock => ReorderLevel > 0 && QuantityOnHand <= ReorderLevel;
+    public decimal StockValue => Money.Round(QuantityOnHand * AverageCost);
+
     private Material() { }
 
     public static Material Create(string name, string? nameAr, bool isActive, int sortOrder = 0)
@@ -52,6 +64,48 @@ public class Material
         Name = name.Trim();
         NameAr = string.IsNullOrWhiteSpace(nameAr) ? null : nameAr.Trim();
         IsActive = isActive;
+    }
+
+    /// <summary>Unit label, reorder threshold and preferred supplier. Stock itself only changes through the methods below.</summary>
+    public void SetStockSettings(string? unit, decimal reorderLevel, int? supplierId)
+    {
+        reorderLevel = Money.Round(reorderLevel);
+        if (reorderLevel < 0) throw new ArgumentOutOfRangeException(nameof(reorderLevel), "Reorder level cannot be negative.");
+        Unit = string.IsNullOrWhiteSpace(unit) ? null : unit.Trim();
+        ReorderLevel = reorderLevel;
+        SupplierId = supplierId is > 0 ? supplierId : null;
+    }
+
+    /// <summary>Adds stock and folds the purchase cost into the moving average.</summary>
+    public void Receive(decimal quantity, decimal unitCost)
+    {
+        quantity = Money.Round(quantity);
+        unitCost = Money.Round(unitCost);
+        if (quantity <= 0) throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be positive.");
+        if (unitCost < 0) throw new ArgumentOutOfRangeException(nameof(unitCost), "Unit cost cannot be negative.");
+
+        var newQuantity = Money.Round(QuantityOnHand + quantity);
+        AverageCost = newQuantity > 0
+            ? Money.Round(((QuantityOnHand * AverageCost) + (quantity * unitCost)) / newQuantity)
+            : unitCost;
+        QuantityOnHand = newQuantity;
+    }
+
+    /// <summary>Takes stock out (used on cases, wasted, and so on).</summary>
+    public void Issue(decimal quantity)
+    {
+        quantity = Money.Round(quantity);
+        if (quantity <= 0) throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be positive.");
+        if (quantity > QuantityOnHand) throw new InvalidOperationException("Not enough stock on hand.");
+        QuantityOnHand = Money.Round(QuantityOnHand - quantity);
+    }
+
+    /// <summary>Sets the stock to what a physical count found.</summary>
+    public void AdjustTo(decimal countedQuantity)
+    {
+        countedQuantity = Money.Round(countedQuantity);
+        if (countedQuantity < 0) throw new ArgumentOutOfRangeException(nameof(countedQuantity), "Counted quantity cannot be negative.");
+        QuantityOnHand = countedQuantity;
     }
 }
 

@@ -3,7 +3,11 @@ using DentalLab.Application.Billing;
 using DentalLab.Application.Cases;
 using DentalLab.Application.Catalog;
 using DentalLab.Application.Doctors;
+using DentalLab.Application.Expenses;
+using DentalLab.Application.Inventory;
 using DentalLab.Application.Patients;
+using DentalLab.Application.Reports;
+using DentalLab.Application.Suppliers;
 using DentalLab.Infrastructure.Backup;
 using DentalLab.Infrastructure.Documents;
 using DentalLab.Infrastructure.Persistence;
@@ -30,6 +34,10 @@ public static class DependencyInjection
         services.AddSingleton<IValidator<InvoiceInput>, InvoiceInputValidator>();
         services.AddSingleton<IValidator<PaymentInput>, PaymentInputValidator>();
         services.AddSingleton<IValidator<AdjustmentInput>, AdjustmentInputValidator>();
+        services.AddSingleton<IValidator<InventoryItemInput>, InventoryItemInputValidator>();
+        services.AddSingleton<IValidator<StockEntryInput>, StockEntryInputValidator>();
+        services.AddSingleton<IValidator<SupplierInput>, SupplierInputValidator>();
+        services.AddSingleton<IValidator<ExpenseInput>, ExpenseInputValidator>();
 
         services.AddSingleton<IDoctorService, DoctorService>();
         services.AddSingleton<IPatientService, PatientService>();
@@ -37,7 +45,12 @@ public static class DependencyInjection
         services.AddSingleton<ICaseService, CaseService>();
         services.AddSingleton<IBillingService, BillingService>();
         services.AddSingleton<IDashboardService, DashboardService>();
+        services.AddSingleton<IReportService, ReportService>();
         services.AddSingleton<IWorkflowService, WorkflowService>();
+        services.AddSingleton<IInventoryService, InventoryService>();
+        services.AddSingleton<ISupplierService, SupplierService>();
+        services.AddSingleton<IMaintenanceService, MaintenanceService>();
+        services.AddSingleton<IExpenseService, ExpenseService>();
         services.AddSingleton<IAttachmentService>(sp => new AttachmentService(
             sp.GetRequiredService<IDbContextFactory<DentalLabDbContext>>(), AppPaths.CaseFiles, new DentalLab.Application.Attachments.AttachmentLimits()));
         services.AddSingleton<ILabSettingsService>(sp => new LabSettingsService(sp.GetRequiredService<ISettingsService>(), AppPaths.Branding));

@@ -1,3 +1,4 @@
+using DentalLab.Application;
 using DentalLab.Application.Abstractions;
 using DentalLab.Application.Billing;
 using DentalLab.Application.Doctors;
@@ -13,7 +14,8 @@ public sealed class BillingService(
     IDbContextFactory<DentalLabDbContext> factory,
     IValidator<InvoiceInput> invoiceValidator,
     IValidator<PaymentInput> paymentValidator,
-    IValidator<AdjustmentInput> adjustmentValidator) : IBillingService
+    IValidator<AdjustmentInput> adjustmentValidator,
+    ISettingsService? settings = null) : IBillingService
 {
     // ---------------------------------------------------------------- invoices
 
@@ -51,7 +53,7 @@ public sealed class BillingService(
         if (subtotal - discount <= 0) throw Fail("Discount", "InvoiceTotalInvalid");
 
         var now = DateTime.UtcNow;
-        var number = await NextNumberAsync(db, DocumentNumber.Invoice,
+        var number = await NextNumberAsync(db, await PrefixAsync(SettingKeys.InvoicePrefix, DocumentNumber.Invoice, ct),
             p => db.Invoices.Where(i => i.InvoiceNumber.StartsWith(p)).OrderByDescending(i => i.InvoiceNumber).Select(i => i.InvoiceNumber), ct);
 
         var invoice = Invoice.Create(number, input.DoctorId, cases, discount, input.Description, now);
@@ -168,7 +170,7 @@ public sealed class BillingService(
             .Select(p => p.Amount).ToListAsync(ct);
         if (recent.Any(a => a == amount)) throw Fail("Amount", "DuplicatePayment");
 
-        var receipt = await NextNumberAsync(db, DocumentNumber.Receipt,
+        var receipt = await NextNumberAsync(db, await PrefixAsync(SettingKeys.ReceiptPrefix, DocumentNumber.Receipt, ct),
             p => db.Payments.Where(x => x.ReceiptNumber.StartsWith(p)).OrderByDescending(x => x.ReceiptNumber).Select(x => x.ReceiptNumber), ct);
 
         var payment = Payment.Create(receipt, input.DoctorId, input.InvoiceId, input.Date, amount, input.Method, input.Notes, now);
@@ -276,6 +278,14 @@ public sealed class BillingService(
     }
 
     private static string EscapeLike(string s) => s.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
+
+    /// <summary>The configured number prefix, or the built-in default when settings are unavailable.</summary>
+    private async Task<string> PrefixAsync(string settingKey, string fallback, CancellationToken ct)
+    {
+        if (settings is null) return fallback;
+        var value = (await settings.GetAsync(settingKey, ct))?.Trim();
+        return string.IsNullOrEmpty(value) ? fallback : value;
+    }
 
     private static ValidationException Fail(string property, string code)
         => new([new ValidationFailure(property, code) { ErrorCode = code }]);

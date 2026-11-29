@@ -1,3 +1,4 @@
+using DentalLab.Application;
 using DentalLab.Application.Abstractions;
 using DentalLab.Application.Cases;
 using DentalLab.Application.Doctors;
@@ -11,7 +12,8 @@ namespace DentalLab.Infrastructure.Persistence;
 
 public sealed class CaseService(
     IDbContextFactory<DentalLabDbContext> factory,
-    IValidator<CaseInput> validator) : ICaseService
+    IValidator<CaseInput> validator,
+    ISettingsService? settings = null) : ICaseService
 {
     public async Task<PagedResult<CaseListItem>> SearchAsync(CaseQuery q, CancellationToken ct = default)
     {
@@ -92,10 +94,11 @@ public sealed class CaseService(
 
         var now = DateTime.UtcNow;
         var year = DateTime.Now.Year;
-        var prefix = CaseNumber.Prefix(year);
+        var code = await PrefixAsync(SettingKeys.CasePrefix, CaseNumber.DefaultCode, ct);
+        var prefix = CaseNumber.Prefix(code, year);
         var last = await db.Cases.Where(c => c.CaseNumber.StartsWith(prefix))
             .OrderByDescending(c => c.CaseNumber).Select(c => c.CaseNumber).FirstOrDefaultAsync(ct);
-        var number = CaseNumber.Format(year, last is null ? 1 : CaseNumber.ParseSequence(last) + 1);
+        var number = CaseNumber.Format(code, year, last is null ? 1 : CaseNumber.ParseSequence(last) + 1);
 
         var labCase = LabCase.Create(number, input.DoctorId, input.PatientId, input.RestorationTypeId, input.MaterialId,
             input.Shade, input.Quantity, input.UnitPrice, input.Discount, input.ExpectedDeliveryDate, input.Notes,
@@ -161,4 +164,12 @@ public sealed class CaseService(
 
     private static ValidationException Fail(string property, string code)
         => new([new ValidationFailure(property, code) { ErrorCode = code }]);
+
+    /// <summary>The configured number prefix, or the built-in default when settings are unavailable.</summary>
+    private async Task<string> PrefixAsync(string settingKey, string fallback, CancellationToken ct)
+    {
+        if (settings is null) return fallback;
+        var value = (await settings.GetAsync(settingKey, ct))?.Trim();
+        return string.IsNullOrEmpty(value) ? fallback : value;
+    }
 }

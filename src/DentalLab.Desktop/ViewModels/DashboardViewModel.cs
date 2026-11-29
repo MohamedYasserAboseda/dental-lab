@@ -145,13 +145,13 @@ public sealed partial class DashboardViewModel : ObservableObject
 
         PaymentRows.Clear();
         foreach (var p in d.RecentPayments)
-            PaymentRows.Add(new ListRow(p.DoctorName, $"{p.Receipt}  ·  {p.Date.ToString("yyyy-MM-dd", Inv)}",
+            PaymentRows.Add(new ListRow(p.DoctorName, $"{p.Receipt}  ·  {UiDateFormats.Fmt(p.Date)}",
                 p.Amount.ToString("N2", Inv), p.IsReversed ? danger : success));
 
         UpcomingRows.Clear();
         foreach (var u in d.UpcomingDeliveries)
             UpcomingRows.Add(new ListRow($"{u.CaseNumber}  ·  {u.PatientName}", u.DoctorName,
-                u.Expected.ToString("yyyy-MM-dd", Inv), u.IsOverdue ? danger : null));
+                UiDateFormats.Fmt(u.Expected), u.IsOverdue ? danger : null));
 
         ActivityRows.Clear();
         foreach (var a in d.RecentActivity)

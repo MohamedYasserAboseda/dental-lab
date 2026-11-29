@@ -20,7 +20,7 @@ public sealed class PaymentRow(PaymentListItem item)
     public int Id => item.Id;
     public string ReceiptNumber => item.ReceiptNumber;
     public string DoctorName => item.DoctorName;
-    public string DateText => item.Date.ToString("yyyy-MM-dd", Inv);
+    public string DateText => UiDateFormats.Fmt(item.Date);
     public string AmountText => item.Amount.ToString("N2", Inv);
     public PaymentMethod Method => item.Method;
     public string InvoiceText => item.InvoiceNumber ?? "—";
@@ -34,6 +34,7 @@ public sealed partial class PaymentsViewModel : ObservableObject
     private readonly IBillingService _billing;
     private readonly IDoctorService _doctors;
     private readonly IDialogService _dialogs;
+    private readonly ToastService _toasts;
     private readonly ILogger _log;
     private CancellationTokenSource? _debounce;
     private int _loadVersion;
@@ -59,9 +60,9 @@ public sealed partial class PaymentsViewModel : ObservableObject
     public string PrevGlyph => Loc.Language == AppLanguage.Arabic ? "\uE76C" : "\uE76B";
     public string NextGlyph => Loc.Language == AppLanguage.Arabic ? "\uE76B" : "\uE76C";
 
-    public PaymentsViewModel(IBillingService billing, IDoctorService doctors, IDialogService dialogs, ILoggerFactory loggers)
+    public PaymentsViewModel(IBillingService billing, IDoctorService doctors, IDialogService dialogs, ToastService toasts, ILoggerFactory loggers)
     {
-        _billing = billing; _doctors = doctors; _dialogs = dialogs; _log = loggers.CreateLogger<PaymentsViewModel>();
+        _billing = billing; _doctors = doctors; _dialogs = dialogs; _toasts = toasts; _log = loggers.CreateLogger<PaymentsViewModel>();
         Loc.PropertyChanged += (_, _) =>
         {
             foreach (var n in new[] { nameof(EmptyMessage), nameof(PageText), nameof(PrevGlyph), nameof(NextGlyph) }) OnPropertyChanged(n);
@@ -120,7 +121,7 @@ public sealed partial class PaymentsViewModel : ObservableObject
     {
         var editor = new PaymentEditorViewModel(_billing, _doctors, _log, SelectedDoctorId > 0 ? SelectedDoctorId : null);
         await editor.LoadAsync();
-        if (_dialogs.ShowDialog(editor) == true) { Page = 1; await LoadAsync(); }
+        if (_dialogs.ShowDialog(editor) == true) { Page = 1; await LoadAsync(); _toasts.Success(Loc["Toast_PaymentRecorded"]); }
     }
 
     [RelayCommand]

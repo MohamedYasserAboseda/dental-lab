@@ -49,7 +49,10 @@
                                 <Button Style="{StaticResource IconButton}" Content="&#xE81C;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Patient_History], RelativeSource={RelativeSource AncestorType=DataGrid}}" Command="{Binding DataContext.OpenHistoryCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
                             </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                             <DataGridTemplateColumn Width="60"><DataGridTemplateColumn.CellTemplate><DataTemplate>
-                                <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Width="34" Height="34" FontSize="14" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                                <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_Edit], RelativeSource={RelativeSource AncestorType=DataGrid}}" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                            </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Width="60"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Width="34" Height="34" FontSize="14" ToolTip="{Binding DataContext.Loc[Common_Delete], RelativeSource={RelativeSource AncestorType=DataGrid}}" Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
                             </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>

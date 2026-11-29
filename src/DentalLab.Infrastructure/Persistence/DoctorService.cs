@@ -5,6 +5,7 @@ using DentalLab.Domain;
 using DentalLab.Domain.Entities;
 using DentalLab.Domain.Services;
 using FluentValidation;
+using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
 
 namespace DentalLab.Infrastructure.Persistence;
@@ -123,6 +124,25 @@ public sealed class DoctorService(
         await using var db = await factory.CreateDbContextAsync(ct);
         var entries = await db.LedgerEntries.AsNoTracking().Where(l => l.DoctorId == id).ToListAsync(ct);
         return LedgerCalculator.BuildStatement(entries);
+    }
+
+    public async Task DeleteAsync(int id, CancellationToken ct = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(ct);
+        var doctor = await db.Doctors.FirstOrDefaultAsync(d => d.Id == id, ct)
+            ?? throw new InvalidOperationException($"Doctor {id} not found.");
+
+        var hasHistory = await db.LedgerEntries.AnyAsync(l => l.DoctorId == id, ct)
+            || await db.Cases.AnyAsync(c => c.DoctorId == id, ct)
+            || await db.Invoices.AnyAsync(i => i.DoctorId == id, ct)
+            || await db.Payments.AnyAsync(p => p.DoctorId == id, ct)
+            || await db.DoctorPrices.AnyAsync(p => p.DoctorId == id, ct);
+        if (hasHistory)
+            throw new ValidationException([new ValidationFailure("Id", "DoctorHasHistory") { ErrorCode = "DoctorHasHistory" }]);
+
+        db.Doctors.Remove(doctor);
+        db.AuditLogs.Add(AuditLog.Create("DoctorDeleted", nameof(Doctor), id.ToString(), $"Name={doctor.FullName}"));
+        await db.SaveChangesAsync(ct);
     }
 
     public async Task<IReadOnlyList<LookupItem>> LookupAsync(bool activeOnly, CancellationToken ct = default)

@@ -5,6 +5,7 @@ using DentalLab.Application.Abstractions;
 using DentalLab.Application.Patients;
 using DentalLab.Desktop.Services;
 using DentalLab.Shared;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace DentalLab.Desktop.ViewModels;
@@ -16,6 +17,7 @@ public sealed partial class PatientsViewModel : ObservableObject
     private readonly IDoctorService _doctors;
     private readonly ICaseService _cases;
     private readonly IDialogService _dialogs;
+    private readonly ToastService _toasts = null!;
     private readonly ILogger _log;
     private CancellationTokenSource? _debounce;
     private int _loadVersion;
@@ -37,10 +39,10 @@ public sealed partial class PatientsViewModel : ObservableObject
     public string PrevGlyph => Loc.Language == AppLanguage.Arabic ? "\uE76C" : "\uE76B";
     public string NextGlyph => Loc.Language == AppLanguage.Arabic ? "\uE76B" : "\uE76C";
 
-    public PatientsViewModel(IPatientService patients, IDoctorService doctors, ICaseService cases, IDialogService dialogs, ILoggerFactory loggers)
+    public PatientsViewModel(IPatientService patients, IDoctorService doctors, ICaseService cases, IDialogService dialogs, ToastService toasts, ILoggerFactory loggers)
     {
         _cases = cases;
-        _patients = patients; _doctors = doctors; _dialogs = dialogs; _log = loggers.CreateLogger<PatientsViewModel>();
+        _patients = patients; _doctors = doctors; _dialogs = dialogs; _toasts = toasts; _log = loggers.CreateLogger<PatientsViewModel>();
         Loc.PropertyChanged += (_, _) =>
         {
             foreach (var n in new[] { nameof(EmptyMessage), nameof(PageText), nameof(PrevGlyph), nameof(NextGlyph) }) OnPropertyChanged(n);
@@ -99,7 +101,7 @@ public sealed partial class PatientsViewModel : ObservableObject
     {
         var editor = new PatientEditorViewModel(_patients, _doctors, _log, defaultDoctorId: SelectedDoctorId > 0 ? SelectedDoctorId : null);
         await editor.LoadAsync();
-        if (_dialogs.ShowDialog(editor) == true) { Page = 1; await LoadAsync(); }
+        if (_dialogs.ShowDialog(editor) == true) { Page = 1; await LoadAsync(); _toasts.Success(Loc["Toast_PatientSaved"]); }
     }
 
     [RelayCommand]
@@ -112,9 +114,28 @@ public sealed partial class PatientsViewModel : ObservableObject
             if (details is null) return;
             var editor = new PatientEditorViewModel(_patients, _doctors, _log, details);
             await editor.LoadAsync();
-            if (_dialogs.ShowDialog(editor) == true) await LoadAsync();
+            if (_dialogs.ShowDialog(editor) == true) { await LoadAsync(); _toasts.Success(Loc["Toast_PatientSaved"]); }
         }
         catch (Exception ex) { _log.LogError(ex, "Opening patient editor failed"); }
+    }
+
+    [RelayCommand]
+    private async Task DeleteAsync(PatientListItem? item)
+    {
+        if (item is null) return;
+        if (!_dialogs.Confirm(Loc["Patient_DeleteTitle"], string.Format(Loc["Patient_DeleteHint"], item.Name),
+                Loc["Common_Delete"], danger: true)) return;
+        try
+        {
+            await _patients.DeleteAsync(item.Id);
+            await LoadAsync();
+            _toasts.Success(Loc["Toast_PatientDeleted"]);
+        }
+        catch (ValidationException ex)
+        {
+            _dialogs.Confirm(Loc["Patient_DeleteTitle"], DialogViewModelBase.ErrorsToText(ex), Loc["Common_Close"]);
+        }
+        catch (Exception ex) { _log.LogError(ex, "Deleting patient failed"); _toasts.Error(Loc["Error_Generic"]); }
     }
 
     [RelayCommand]

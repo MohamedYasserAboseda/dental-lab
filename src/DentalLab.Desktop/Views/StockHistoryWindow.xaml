@@ -1,0 +1,22 @@
+<views:DialogWindowBase x:Class="DentalLab.Desktop.Views.StockHistoryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:DentalLab.Desktop.Views" xmlns:helpers="clr-namespace:DentalLab.Desktop.Helpers"
+        Style="{StaticResource DialogWindow}" Width="720">
+    <StackPanel>
+        <Border Style="{StaticResource Card}" Padding="6">
+            <Grid>
+                <DataGrid Style="{StaticResource PremiumDataGrid}" ItemsSource="{Binding Movements}" Height="360">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{Binding Loc[Col_Date]}" Binding="{Binding DateUtc, StringFormat={}{0:yyyy-MM-dd}}" Width="110" />
+                        <DataGridTextColumn Header="{Binding Loc[Col_Movement]}" Binding="{Binding Kind, Converter={StaticResource StockKindText}}" Width="120" />
+                        <DataGridTextColumn Header="{Binding Loc[Col_Quantity]}" Binding="{Binding Quantity, StringFormat={}{0:N2}}" Width="100" />
+                        <DataGridTextColumn Header="{Binding Loc[Col_UnitCost]}" Binding="{Binding UnitCost, StringFormat={}{0:N2}}" Width="100" />
+                        <DataGridTextColumn Header="{Binding Loc[Col_BalanceAfter]}" Binding="{Binding BalanceAfter, StringFormat={}{0:N2}}" Width="110" />
+                        <DataGridTextColumn Header="{Binding Loc[Field_Notes]}" Binding="{Binding Note}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="{Binding Loc[Stock_HistoryEmpty]}" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+            </Grid>
+        </Border>
+        <Button Style="{StaticResource GhostButton}" Content="{Binding Loc[Common_Close]}" Command="{Binding CloseCommand}" HorizontalAlignment="Right" Margin="0,18,0,0" />
+    </StackPanel>
+</views:DialogWindowBase>
